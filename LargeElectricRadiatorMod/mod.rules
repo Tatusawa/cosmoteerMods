@@ -1,6 +1,6 @@
 ID = AkemiKazuki.large_electric_radiator
 Name = "Large Electric Radiator"
-Version = 1.0.2
+Version = 1.0.3
 CompatibleGameVersions = ["0.30.4"]
 ModifiesMultiplayer = true
 Author = "AkemiKazuki"

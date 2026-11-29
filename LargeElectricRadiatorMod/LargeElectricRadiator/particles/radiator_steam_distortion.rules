@@ -394,7 +394,7 @@ Def
 		BaseSize
 		{
 			X = 1.5
-			Y = 1
+			Y = 5
 		}
 		Offset
 		{
@@ -443,8 +443,8 @@ EmitterDef
 			Type = SetRandom
 			DataOut = base_scale
 			ValueType = Float
-			FromValue = 10//3
-			ToValue = 9//2
+			FromValue = 15//3
+			ToValue = 15//2
 			Name = "random base scale"
 			Enabled = true
 			UpdateAfterInit = false
@@ -453,8 +453,8 @@ EmitterDef
 			Type = SetRandom
 			DataOut = rot
 			ValueType = Angle
-			FromValue = 265d
-			ToValue = 275d
+			FromValue = 0d//265d
+			ToValue = 360d//275d
 			Name = "random rotation"
 			Enabled = true
 			UpdateAfterInit = false
@@ -484,7 +484,7 @@ EmitterDef
 			Value
 			{
 				X = 0
-				Y = -4
+				Y = -2
 			}
 			Name = ""
 			Enabled = true
@@ -496,13 +496,13 @@ EmitterDef
 			ValueType = Vector2
 			FromValue
 			{
-				X = 1
-				Y = 0.8
+				X = 0.1
+				Y = 0.1
 			}
 			ToValue
 			{
-				X = 1.5
-				Y = 1.2
+				X = 0.1
+				Y = 0.1
 			}
 			Name = ""
 			Enabled = true
