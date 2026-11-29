@@ -1,0 +1,25 @@
+Parts
+{
+	Flamethrower = "喷火器"
+	FlamethrowerIcon = &Flamethrower
+	FlamethrowerDesc = "持续喷射火焰。有内部安全阀，安全、稳定。"
+	FlamethrowerOverclock = "喷火器(超频)"
+	FlamethrowerOverclockDesc = "超频后，会喷射更热、更远的火，但会提高热负荷。若散热不足，重新开火时可能迅速进入危险状态。"
+}
+
+Stats
+{
+	Flames = "喷火"
+	FlamesOverclocked = "喷火（超频）"
+
+	HeatPerTileContinuous = "单次热量"
+	ResonanceHeatPool = "热量池"
+	//FlameHeatFalloff = "热衰减"
+	DilationHeatSpread = "热扩散"
+	HeatDissipation = "散热"
+}
+
+StatCategories
+{
+	Overclocked = "超频模式"
+}

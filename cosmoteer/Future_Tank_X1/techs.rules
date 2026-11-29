@@ -1,0 +1,35 @@
+Techs
+[
+	{
+		ID = AkemiKazuki.future_tank_x1
+		NameKey = &<future_tank_x1/future_tank_x1.rules>/Part/NameKey
+		DescriptionKey = &<future_tank_x1/future_tank_x1.rules>/Part/DescriptionKey
+		Icon = &<future_tank_x1/future_tank_x1.rules>/Part/EditorIcon
+		EditorGroup = &<future_tank_x1/future_tank_x1.rules>/Part/EditorGroup
+		PartsUnlocked = 
+		[
+				&<future_tank_x1/future_tank_x1.rules>/Part/ID
+				&<future_tank_x1/future_tank_x1_deck.rules>/Part/ID
+		]
+		Cost = 10000
+	}
+	
+{
+	ID = AkemiKazuki.future_tank_x1_overclock
+	NameKey = "Parts/future_tank_x1Overclock"
+	DescriptionKey = "Parts/future_tank_x1OverclockDesc"
+	Icon = &<future_tank_x1/future_tank_x1.rules>/Part/EditorIcon
+	SecondaryIcon = &<./Data/modes/career/techs.rules>/OverclockIcon
+	EditorGroup = &<future_tank_x1/future_tank_x1.rules>/Part/EditorGroup
+	ToggleChoicesUnlocked
+	[
+		{ PartID=AkemiKazuki.future_tank_x1; ToggleID=thermal_overclock; Mode=1; }
+		{ PartID=AkemiKazuki.future_tank_x1_deck; ToggleID=thermal_overclock; Mode=1; }
+	]
+	Cost = 50000
+	Prerequisites =
+	[
+		AkemiKazuki.future_tank_x1
+	]
+}
+]

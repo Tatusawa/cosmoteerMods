@@ -1,0 +1,40 @@
+ID = AkemiKazuki.future_tank_x1
+Name = "Future_Tank_X1"
+Version = 1.2.2
+CompatibleGameVersions = ["0.30.5a"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+
+Description = 
+"来自《红色警戒3》的未来坦克 X-1。\n\n"\
+"搭载中子扰动炮，可发射高浓缩能量球，造成常规伤害与局部热伤害；受压后释放，对爆炸范围内的所有目标造成 EMP 效果。\n\n"\
+"超频模式下将切换为暴乱光束。未来坦克在高能燃料电池的充能作用下产生大量热能与能量，并储存在特殊容器中，为中子扰动炮供能。通过聚焦阵列排空这些容器，未来坦克可发射出极具破坏性的高密度攻击。\n\n"\
+"注意：超频模式下系统满载运行不允许临时补充能源。\n\n"\
+"Based on the Future Tank X-1 from Red Alert 3.\n\n"\
+"Armed with a Neutron Disruptor Cannon, it fires highly concentrated energy spheres that deal conventional damage and localized heat damage. When destabilized under pressure, the blast releases an EMP effect that affects all targets within the explosion radius.\n\n"\
+"In Overclock mode, it switches to the Riot Beam. The Future Tank generates large amounts of heat and energy through its high-energy fuel cells, storing them in special containment units to power the Neutron Disruptor Cannon. By emptying these units through a focusing array, it can unleash an extremely destructive high-density attack.\n\n"\
+"Note: While in Overclock mode, the system operates at full load and cannot receive temporary power resupply."
+				
+StringsFolder = "strings"
+
+Actions [
+	//Add Parts to the game.
+	{ 
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/terran/parts"
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+		ManyToAdd = 
+		[
+			&<future_tank_x1/future_tank_x1.rules>/Part
+			&<future_tank_x1/future_tank_x1_deck.rules>/Part
+		]
+	}
+	//Add Career Cost
+ 	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	} 
+]

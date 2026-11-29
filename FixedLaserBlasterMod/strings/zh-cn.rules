@@ -1,0 +1,26 @@
+__Name = "中文"
+__DebugOnly = false
+Parts
+{
+	FixedLaserBlasterSmall = "固定型激光"
+	FixedLaserBlasterSmallIcon = &FixedLaserBlasterSmall
+	FixedLaserBlasterSmallDesc = "牺牲灵活度，加入离子转换器(基础伤害转能量)，让激光能转换成离子能量。"
+	
+	FixedLaserBlasterSmallOverclocked = "固定型激光(超频)"
+	FixedLaserBlasterSmallOverclockDesc = "超频模式下能快速射击积攒能量。"
+	
+	
+	FixedLaserBlasterPrism = "阈值型分级棱镜"
+	FixedLaserBlasterPrismIcon = &FixedLaserBlasterPrism
+	FixedLaserBlasterPrismDesc = "脉冲：32000能量积攒为单位分四级。\n"\
+							"固定型激光/离子光束每次充能2000。\n"\
+							"n级(n = 1,2,3,4):棱镜发射n次。\n"\
+							"3500伤害(超频:5x AOE 伤害半径:3m)/1 发/0.07 秒。"
+}
+StatCategories
+{
+	FixedLaserBlasterSmall = "固定型激光"
+	FixedLaserBlasterSmallOverclocked = "固定型激光(超频)"
+	
+	FixedLaserBlasterPrism = "阈值型分级棱镜"
+}

@@ -1,0 +1,9 @@
+Parts
+{
+	BubbleShield360 = "360° 大型泡泡盾"
+	BubbleShieldDesc360 = "能不受阻挡广域扩张的24m半径护盾"
+	BubbleShieldIcon360 = "360° 大型泡泡盾" 
+	
+	BubbleShield360Overclock = "360° 超频大型泡泡盾"
+	BubbleShield360OverclockDesc = "解锁超频模式，更小的半径和更强的护盾"
+}

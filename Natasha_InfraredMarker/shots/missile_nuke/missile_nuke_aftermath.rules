@@ -1,0 +1,93 @@
+ID = "AkemiKazuki.missile_nuke_aftermath"
+Range = 1
+IdealRange = 1
+Speed = 0
+
+Components
+{
+	Physics
+	{
+		Type = CirclePhysics
+		Radius = 3
+		Density = 0.1
+	}
+
+	DeathByLifetime
+	{
+		Type = DeathByLifetime
+		Lifetime = 8
+	}
+
+	Hit
+	{
+		Type = PenetratingHit
+		Penetration = 20
+		PenetrationSpeed = 20
+		PenetratesFriendlies = true
+
+		CrewCollisions = { Enemies=true; Junk=true }
+		PenetratesCrew = true
+		HitCrew = &HitOperational
+
+		ShieldCollisions
+		{
+			HitsOwnShields = true
+			HitsFriendlyShields = true
+		}
+
+		HitShield = &HitOperational
+		HitOperational
+		{
+			//ReduceEffectsByPenetration = true
+			Offset = [-0.15, 0]
+
+			HitEffects
+			[
+				{
+					Type = Repeating
+					Count = 5
+					Interval = 1
+					InitialDelay = 0.5
+					RequireHitPart = false
+					HitEffectsScaleOverIterations
+					{
+						Min = 1
+						Max = 2
+					}
+					HitEffects
+					[
+						{
+							Type = ExplosiveDamage
+							TotalDamage = 12000
+							Radius = 10
+							Filter
+							{
+								Friendlies = true
+								Ships = true
+								Crew = true
+							}
+						}
+						{
+							Type = Impulse
+							Impulse = 10
+						}
+					]
+
+					MediaEffects
+					[
+						//&<./Data/shots/missile_nuke/particles/missile_nuke_flash_light.rules>
+						//&<./Data/shots/missile_nuke/particles/missile_nuke_flash.rules>
+						&<particles/missile_nuke_thruster_smoke.rules>
+						&<particles/missile_nuke_hit.rules>
+						: /BASE_SOUNDS/AudioExterior
+						{
+							Sound = "sounds/missile_nuke_cons.wav"
+							Volume = 1
+						}
+					]
+				}
+			]
+		
+		}		
+	}
+}

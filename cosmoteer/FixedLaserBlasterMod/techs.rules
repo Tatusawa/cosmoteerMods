@@ -1,0 +1,40 @@
+Techs
+[
+	{
+		ID = AkemiKazuki.fixed_laser_blaster_small
+		NameKey = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/NameKey
+		DescriptionKey = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/DescriptionKey
+		Icon = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/EditorIcon
+		EditorGroup = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/EditorGroup
+
+		PartsUnlocked
+		[
+			&<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/ID
+			&<laser_blaster_prism/laser_blaster_prism.rules>/Part/ID
+		]
+
+		Cost = 10000
+		Prerequisites = 
+		[
+			cosmoteer.laser_blaster_small
+		]
+	}
+	{
+		ID = AkemiKazuki.fixed_laser_blaster_small_overclock
+		NameKey = "Parts/FixedLaserBlasterSmallOverclocked"
+		DescriptionKey = "Parts/FixedLaserBlasterSmallOverclockDesc"
+		Icon = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/EditorIcon
+		SecondaryIcon = &<./Data/modes/career/techs.rules>/OverclockIcon
+		EditorGroup = &<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part/EditorGroup
+		ToggleChoicesUnlocked
+		[
+			{ PartID=AkemiKazuki.fixed_laser_blaster_small; ToggleID=thermal_overclock; Mode=1; }
+		]
+		Cost = 40000
+		Prerequisites =
+		[
+			AkemiKazuki.fixed_laser_blaster_small
+			cosmoteer.heat_management
+		]
+	}
+]

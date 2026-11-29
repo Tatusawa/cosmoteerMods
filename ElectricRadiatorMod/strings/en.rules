@@ -1,0 +1,13 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{
+	ElectricRadiator = "Powered Radiator"
+	ElectricRadiatorIcon = &ElectricRadiator
+	ElectricRadiatorDesc = "Powered Radiator with turbofan"
+}
+Stats
+{
+	ElectricRadiator = "Standby mode also consumes a small amount of energy. Pay attention to the power supply, as the system will shut down without energy."
+}

@@ -1,0 +1,36 @@
+ID = AkemiKazuki.large_electric_radiator
+Name = "Large Electric Radiator"
+Version = 1.0.2
+CompatibleGameVersions = ["0.30.4"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+Description = 
+"超大型供能型涡轮增压散热器。 48000MJ/s\n\n"\
+"Large Powered Radiator with big turbofan. 48000MJ/s\n\n"
+
+
+
+StringsFolder = "strings"
+
+Actions
+[
+	{
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/Terran/Parts"
+
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+
+		ManyToAdd
+		[
+			&<LargeElectricRadiator/large_electric_radiator.rules>/Part
+		]
+	}
+
+ 	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	} 
+]

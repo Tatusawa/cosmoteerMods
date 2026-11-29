@@ -1,0 +1,73 @@
+ID = AkemiKazuki.infrared_marker
+Name = "Natasha's Infrared Missile Designator"
+Version = 1.0.7
+CompatibleGameVersions = ["0.30.4"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+Description = 
+"Provides a Natasha-style infrared targeting system inspired by Red Alert3. After locking onto a target, it enhances missiles launched by nearby missile launchers, improving their damage, speed, and durability.\n\nRequires 6.5 seconds of continuous targeting to lock on.\n\n"\
+"Reduces lock-on time to 3 seconds, but generates continuous heat.\n\n"\
+"提供红色警戒3中的娜塔莎式红外瞄准。锁定目标后，可强化附近导弹发射器发射的导弹，提升伤害、加速度与生命值。\n\n连续瞄准 6.5 秒后完成锁定。\n\n"\
+"超频时间缩短至3秒,但会持续产生热量。\n"
+
+
+StringsFolder = "strings"
+
+Actions
+[
+	{
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/Terran/Parts"
+
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+
+		ManyToAdd
+		[
+			&<InfraredMarker/infrared_marker.rules>/Part
+		]
+	}
+	{
+		Action = Add
+		AddTo = "<buffs/buffs.rules>"
+		Name = "InfraredMarkBuff"
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+
+		ToAdd
+		{
+			CombineMode = Max
+			BaseValue = 0%
+		}
+	}
+	{
+		Action = Overrides
+		OverrideIn = "<ships/terran/missile_launcher/missile_launcher.rules>/Part"
+		IgnoreIfNotExisting = false
+
+		Overrides
+		{
+			ReceivableBuffs = [InfraredMarkBuff]
+		}
+	}
+
+	{
+		Action = Replace
+		Replace = "<ships/terran/missile_launcher/missile_launcher.rules>/Part/Components/HEMissilesComponents/Components"
+		IgnoreIfNotExisting = false
+		With = &<InfraredMarker/missile_launcher_he.rules>/Components
+	}
+	{
+		Action = Replace
+		Replace = "<ships/terran/missile_launcher/missile_launcher.rules>/Part/Components/NukeMissilesComponents/Components"
+		IgnoreIfNotExisting = false
+		With = &<InfraredMarker/missile_launcher_nuke.rules>/Components
+	}
+
+ 	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	} 
+]

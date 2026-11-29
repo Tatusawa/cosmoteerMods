@@ -1,0 +1,27 @@
+__Name = "中文"
+__DebugOnly = false
+Parts
+{
+	future_tank_x1 = "未来坦克X-1 中子扰动炮"
+	future_tank_x1Icon = &future_tank_x1
+	future_tank_x1Desc = "可发射高浓缩能量球，造成常规伤害与局部热伤害；受压后释放，对爆炸范围内的所有目标造成微弱 EMP 效果。"
+	future_tank_x1Overclock = "未来坦克X-1 中子扰动炮(超频)"
+	future_tank_x1OverclockDesc = "超频模式下将切换为暴乱光束。未来坦克在高能燃料电池的充能作用下产生大量热能与能量，消耗既有能源，未来坦克可发射出极具破坏性的高密度攻击。\n\n"\
+	"一共四档：A:默认 B:Ax1.25 C:Bx1.5 D:Cx2\n"\
+	"注意：超频模式下系统满载运行不允许临时补充能源。"
+	
+	
+	future_tank_x1_deck = "未来坦克X-1 中子扰动炮(甲板)"
+	future_tank_x1_deckIcon = &future_tank_x1_deck
+	future_tank_x1_deckDesc = &future_tank_x1Desc
+	future_tank_x1_deckOverclock = &future_tank_x1Overclock
+	future_tank_x1_deckOverclockDesc = &future_tank_x1OverclockDesc
+}
+Stats
+{
+	future_tank_x1 = "中子扰动炮"
+	future_tank_x1Overclock = "暴乱光束(超频)"
+	
+	future_tank_x1_deck = "中子扰动炮(甲板)"
+	future_tank_x1_deckOverclock = &future_tank_x1Overclock
+}

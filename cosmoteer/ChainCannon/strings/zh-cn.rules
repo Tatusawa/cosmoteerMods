@@ -1,0 +1,30 @@
+__Name = "中文"
+__DebugOnly = false
+Parts
+{
+	ChainCannon = "大型加农链炮"
+	ChainCannonIcon = &ChainCannon
+	ChainCannonDesc = "大型加农炮也想连射。"
+	
+	ChainCannonOverclocked = "大型加农链炮(超频)"
+	ChainCannonOverclockDesc = "超频模式下大型加农链炮按4发单位快速射击，且每发射四发后需要冷却一小段时间。每发炮弹命中后会分裂成多个较小的燃烧弹头，继续穿透目标星舰。开火时会产生废热。"
+	
+	ChainCannonDeck = "大型甲板加农链炮"
+	ChainCannonDeckIcon = &ChainCannonDeck
+	ChainCannonDeckDesc = "大型加农炮也想连射。"
+	
+	ChainCannonDeckOverclocked = "大型甲板加农链炮(超频)"
+	ChainCannonDeckOverclockDesc = "超频模式下大型甲板加农链炮按4发单位快速射击，且每发射四发后需要冷却一小段时间。每发炮弹命中后会分裂成多个较小的燃烧弹头，继续穿透目标星舰。开火时会产生废热。"
+	
+	ChainCannonMagazine = "大型加农链炮弹药架"
+	ChainCannonMagazineIcon = "大型加农链炮弹药架"
+	ChainCannonMagazineDesc = "弹药架"
+}
+StatCategories
+{
+	ChainCannon = "大型加农链炮"
+	ChainCannonOverclocked = "大型加农链炮(超频)"
+	
+	ChainCannonDeck = "大型甲板加农链炮"
+	ChainCannonDeckOverclocked = "大型甲板加农链炮(超频)"
+}

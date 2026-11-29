@@ -1,0 +1,12 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{	
+	InfraredMarker = "娜塔莎的红外导弹瞄准器"
+	InfraredMarkerIcon = "娜塔莎的红外导弹瞄准器"
+	InfraredMarkerDesc = "提供红色警戒中的娜塔莎式红外瞄准。锁定目标后，可强化附近导弹发射器发射的导弹，提升伤害、加速度与生命值。\n\n连续瞄准 6.5 秒后完成锁定。"
+
+	InfraredMarkerOC = "娜塔莎的红外导弹瞄准器(超频)"
+	InfraredMarkerOCDesc = "将连续瞄准锁定时间缩短至 3 秒，但会持续产生热量。"
+}

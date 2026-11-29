@@ -1,0 +1,18 @@
+Techs
+[
+	{
+		ID = AkemiKazuki.electric_radiator
+		NameKey = &<ElectricRadiator/electric_radiator.rules>/Part/NameKey
+		DescriptionKey = &<ElectricRadiator/electric_radiator.rules>/Part/DescriptionKey
+		Icon = &<ElectricRadiator/electric_radiator.rules>/Part/EditorIcon
+		EditorGroup = &<ElectricRadiator/electric_radiator.rules>/Part/EditorGroup
+
+		PartsUnlocked
+		[
+			&<ElectricRadiator/electric_radiator.rules>/Part/ID
+		]
+
+		Cost = 10000
+		Prerequisites = [cosmoteer.heat_management]
+	}
+]

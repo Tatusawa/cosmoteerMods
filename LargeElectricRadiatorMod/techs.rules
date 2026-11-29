@@ -1,0 +1,22 @@
+Techs
+[
+	{
+		ID = AkemiKazuki.large_electric_radiator
+		NameKey = &<LargeElectricRadiator/large_electric_radiator.rules>/Part/NameKey
+		DescriptionKey = &<LargeElectricRadiator/large_electric_radiator.rules>/Part/DescriptionKey
+		Icon = &<LargeElectricRadiator/large_electric_radiator.rules>/Part/EditorIcon
+		EditorGroup = &<LargeElectricRadiator/large_electric_radiator.rules>/Part/EditorGroup
+
+		PartsUnlocked
+		[
+			&<LargeElectricRadiator/large_electric_radiator.rules>/Part/ID
+		]
+
+		Cost = 160000
+		Prerequisites =
+		[
+			AkemiKazuki.electric_radiator
+			cosmoteer.heat_management
+		]
+	}
+]

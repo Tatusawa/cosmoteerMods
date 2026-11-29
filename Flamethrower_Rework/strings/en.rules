@@ -1,0 +1,29 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{
+	Flamethrower = "Flamethrower"
+	FlamethrowerIcon = &Flamethrower
+	FlamethrowerDesc = "Continuously sprays flames. Safe and stable, with a built-in overheat cutoff."
+	FlamethrowerOverclock = "Overclocked Flamethrower"
+	FlamethrowerOverclockDesc = "When overclocked, the flamethrower projects a hotter, longer-ranged stream of flame. Without sufficient cooling, it may quickly enter a dangerous state when firing again."
+
+}
+
+Stats
+{
+	Flames = "Flames"
+	FlamesOverclocked = "Flames (Overclocked)"
+
+	HeatPerTileContinuous = "Heat Per Hit"
+	FlameHeatPool = "Heat Pool"
+	FlameHeatFalloff = "Heat Falloff"
+	FlameHeatSpread = "Heat Spread"
+	HeatDissipation = "Heat Dissipation"
+}
+
+StatCategories
+{
+	Overclocked = "Overclocked"
+}

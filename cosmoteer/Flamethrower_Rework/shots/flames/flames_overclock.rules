@@ -1,0 +1,151 @@
+ID = AkemiKazuki.flames_overclock
+Range = 240
+IdealRange = 240
+Speed = 500
+
+SHIELD_HEAT_FACTOR = 2%
+
+Components
+{
+	Physics
+	{
+		Type = CirclePhysics
+		Radius = 0.01
+		Density = 0.01
+	}
+
+	Death
+	{
+		Type = DeathByLifetime
+	}
+
+	Hit
+	{
+		Type = PenetratingHit
+		Penetration = 0.8
+		PenetratesOperational = false
+		PenetratesShields = false
+		CrewCollisions = {Enemies=true; Junk=true}
+		PenetratesCrew = true
+		HitCrew = &HitOperational
+
+		HitShield
+		{
+			ReduceEffectsByPenetration = true
+			
+			HitEffects
+			[
+				{
+					Type = Damage
+					Damage = { BaseValue = 0; EffectScaleExponent = 1 }
+					TreatShieldAsPart = true
+				}
+				{
+					Type = GridStatusApplication
+					StatusType = cosmoteer.heat
+					StatusValue = 40 * (&~/SHIELD_HEAT_FACTOR)
+					StatusValuePool = 20 
+					ValueFalloff = 0.8
+					MaxCost = 1.25
+					HitDirectionCostFactor = 0.5
+					FalloffPadding = 0.25
+					EmptyTileCost = 1000
+					AllowDiagonals = true
+					Filter
+					{
+						Friendlies = false
+						TargetedFriendlies = true
+					}
+				}
+			]
+
+			
+		}
+		HitOperational
+		{
+			HitEffects
+			[
+				{
+					Type = Damage
+					Damage = { BaseValue = 3; EffectScaleExponent = 1 }
+				}
+				{
+					Type = GridStatusApplication
+					StatusType = cosmoteer.heat
+					StatusValue = 40
+					StatusValuePool = 20
+					ValueFalloff = 0.8
+					MaxCost = 1.25
+					HitDirectionCostFactor = 0.5
+					FalloffPadding = 0.25
+					EmptyTileCost = 1000
+					AllowDiagonals = true
+					Filter
+					{
+						Friendlies = false
+						TargetedFriendlies = true
+					}
+				}
+			]
+		}
+		HitStructural
+		{
+			HitEffects
+			[
+				{
+					Type = Damage
+					DamageType = heat
+					Damage = { BaseValue = 5; EffectScaleExponent = 1 }
+				}
+			]
+		}
+	}
+
+	Sprite
+	{
+		Type = AnimatedSprite
+		ReduceScaleWith = Hit
+		ReduceScaleExponent = 0.5
+		Animation
+		{
+			AtlasSprite
+			{
+				Texture
+				{
+					File = "flames_overclock.png"
+					SampleMode = Linear
+					MipLevels = max
+				}
+				Size = [35, 2]
+			}
+			FrameCount = 3
+			FrameSize = [384, 128]
+			FramesPerRow = 1
+			FramesPerSecond = 20
+		}
+	}
+
+	GlowSprite
+	{
+		Type = Sprite
+		RenderBucket = BulletUpper2
+		Z = 0
+		IsLight = true
+		Sprite
+		{
+			Texture
+			{
+				File = "./Data/common_effects/particles/blob.png"
+				MipLevels = max
+				SampleMode = Linear
+			}
+			Size = [5.5, 2.2]
+			VertexColor = [40, 90, 255]
+			TargetBlendMode = Add
+			Shader = "./Data/common_effects/fancy_light.shader"
+			_litReflectiveStrength = 30
+			_litAdditiveStrength = 0.075
+			_unlitAdditiveStrength = 0.35
+		}
+	}
+}

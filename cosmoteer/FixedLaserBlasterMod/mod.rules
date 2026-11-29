@@ -1,0 +1,47 @@
+ID = AkemiKazuki.fixed_laser_blaster_small
+Name = "Fixed Laser Blaster"
+Version = 0.0.4
+CompatibleGameVersions = ["0.30.5a"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+Description = 
+"牺牲灵活度，加入离子转换器(基础伤害转能量)，让激光能转换成离子能量。\n"\
+"利用阈值型分级棱镜，可以存储一定能量一次性发射。\n"\
+"普通模式：8000为单位分四级，超频：21000为单位分四级\n"\
+"多余未满会去掉零头。例:15999为1级，16000为2级。\n\n"\
+"本mod尚未完全测试，可能会有bug和功能异常，请报告与我改善，谢谢。\n\n"\
+"Sacrificing flexibility, an ion converter(Basic damage converted to energy) is added to transform laser into ion.\n\n"\
+"By using Threshold-type graded prism,a certain amount of energy can be stored and emitted at once.\n\n"\
+"Normal：Divided into four levels based on 8000. \n"\
+"Overclocked：Divided into four levels based on 21000\n\n"\
+"The excess parts that have not reached the next level will be removed. Example: 15999 is level 1, 16000 is level 2.\n\n"\
+"This mod has not been fully tested yet, and there may be bugs and functional abnormalities. Please report to me for improvement. Thank you"
+
+
+
+StringsFolder = "strings"
+
+Actions
+[
+	{
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/Terran/Parts"
+
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+
+		ManyToAdd
+		[
+			&<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part
+			//&<fixed_laser_blaster_small/fixed_laser_blaster_small.rules>/Part
+			&<laser_blaster_prism/laser_blaster_prism.rules>/Part
+		]
+	}
+
+ 	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	} 
+]

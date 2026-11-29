@@ -1,0 +1,12 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{	
+	InfraredMarker = "Natasha's Infrared Missile Designator"
+	InfraredMarkerIcon = "Natasha's Infrared Missile Designator"
+	InfraredMarkerDesc = "Provides a Natasha-style infrared targeting system inspired by Red Alert. After locking onto a target, it enhances missiles launched by nearby missile launchers, improving their damage, speed, and durability.\n\nRequires 6.5 seconds of continuous targeting to lock on."
+
+	InfraredMarkerOC = "Natasha's Infrared Missile Designator (Overclocked)"
+	InfraredMarkerOCDesc = "Reduces lock-on time to 3 seconds, but generates continuous heat."
+}

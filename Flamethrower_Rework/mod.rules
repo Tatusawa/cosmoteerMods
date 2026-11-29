@@ -1,0 +1,51 @@
+ID = AkemiKazuki.flamethrower
+Name = "Flamethrower_Rework"
+Version = 1.1.0
+CompatibleGameVersions = ["0.30.4"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+
+Description = 
+"- 为热能武器阵容新增一员，让它们不再孤单。\n\n"\
+"- 基于 Tanki's Flamethrower 进行大幅重制。\n\n"\
+"- 这是前中期小型舰船使用热能武器的优秀选择。\n\n"\
+"- 自带 2000MJ 储热与基础散热能力100MJ/s（当然……散得不快 :)）\n\n"\
+"- 具备过热安全阈值，高温时会自动停火。\n\n"\
+"- 可接入热网，与散热器和储热设备协同运作。\n\n"\
+"- 支持超频模式，获得更强火焰与更高热输出。\n\n"\
+"- 超频时切换为蓝色火焰特效。\n\n"\
+"- 旨在提供一种比传统直伤武器更偏向持续灼烧与热压制的战斗体验。\n\n"\
+"- 本模组为独立重制版，不需要原始 Flamethrower 模组作为前置。\n\n"\
+"- Adds a new member to the thermal weapon lineup, so they no longer have to stand alone.\n\n"\
+"- Heavily reworked from Tanki's Flamethrower.\n\n"\
+"- An excellent thermal weapon choice for small ships in the early to mid game.\n\n"\
+"- Comes with 2000MJ of heat storage and built-in heat dissipation 100MJ/s(of course... rather slow :)).\n\n"\
+"- Includes an overheat safety threshold and will automatically stop firing at high heat.\n\n"\
+"- Can connect to the thermal network and work together with radiators and heat storage devices.\n\n"\
+"- Supports Overclock mode for stronger flames and higher heat output.\n\n"\
+"- Switches to blue flame effects while overclocked.\n\n"\
+"- Designed to provide a combat style focused more on sustained burning and thermal suppression than traditional direct-damage weapons.\n\n"\
+"- This mod is a standalone rework and does not require the original Flamethrower mod as a dependency."
+				
+StringsFolder = "strings"
+
+Actions[
+	//Add Parts to the game.
+	{ 
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/terran/parts"
+		CreateIfNotExisting = false
+		IgnoreIfNotExisting = false
+		ManyToAdd = 
+		[
+			&<flamethrower/flamethrower.rules>/Part
+		]
+	}
+	//Add Career Cost
+	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	}
+]

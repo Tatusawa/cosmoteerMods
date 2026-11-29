@@ -1,0 +1,11 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{
+	LargeElectricRadiator = "Large Powered Radiator"
+	LargeElectricRadiatorIcon = &LargeElectricRadiator
+	LargeElectricRadiatorDesc = "Large Powered Radiator with large turbofan.\n"\
+								"Standby mode also consumes an amount of energy. Pay attention to the power supply, as the system will shut down without energy.\n"\
+								"Due to the storage of massive amounts of energy, destruction can result in explosions."
+}
