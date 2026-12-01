@@ -256,10 +256,10 @@ Part : <./Data/ships/terran/base_part_terran.rules>/Part
 			OperationalToggle = CoolingOperational
 			MediaEffects
 			[
-				&<./Data/ships/terran/radiator/particles/radiator_steam_distortion.rules>
-				&<./Data/ships/terran/radiator/particles/radiator_heat_base.rules>
-				&<./Data/ships/terran/radiator/particles/radiator_heat_scaling.rules>
-				&<./Data/ships/terran/radiator/particles/radiator_heat_sparks.rules>
+				&<particles/radiator_steam_distortion.rules>
+				&<particles/radiator_heat_base.rules>
+				&<particles/radiator_heat_scaling.rules>
+				&<particles/radiator_heat_sparks.rules>
 
 				: /BASE_SOUNDS/AudioExterior
 				{
@@ -339,9 +339,6 @@ Part : <./Data/ships/terran/base_part_terran.rules>/Part
 				]
 			}
 		}
-		
-		
-		
 		
 		// 电池电量可视化
 		BatterySprites

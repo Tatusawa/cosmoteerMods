@@ -7,9 +7,8 @@ Parts
 	future_tank_x1Icon = &future_tank_x1
 	future_tank_x1Desc = "Fires highly concentrated energy spheres that deal conventional damage and localized heat damage. Under pressure, the blast is released and inflicts a minor EMP effect on all targets within the explosion radius."
 	future_tank_x1Overclock = "Future Tank X-1 Neutron Disruptor Cannon (Overclocked)"
-	future_tank_x1OverclockDesc = "In Overclock mode, the weapon switches to the Riot Beam. By using high-energy fuel cells to generate and store massive amounts of heat and energy, then consuming its stored power reserves, the Future Tank can unleash an extremely destructive high-density attack.\n\n"\
-	"There are four output levels: A: Default; B: A×2; C: A×3; D: A×3.\n\n"\
-	"Note: While in Overclock mode, the system operates at full load and cannot receive temporary power resupply."
+	future_tank_x1OverclockDesc = "In Overclock mode, the Future Tank switches to the Riot Beam. Its high-energy fuel cells generate intense heat and power, allowing it to unleash a devastating concentrated attack.\n\n"\
+	"Note: The Riot Beams sweep from side to side in an X pattern. The system operates at full load while firing and cannot receive power during that time. Once power runs low, it must fully recharge before firing again.\n"
 	
 	future_tank_x1_deck = "Future Tank X-1 Neutron Disruptor Cannon(Deck)"
 	future_tank_x1_deckIcon = &future_tank_x1_deck

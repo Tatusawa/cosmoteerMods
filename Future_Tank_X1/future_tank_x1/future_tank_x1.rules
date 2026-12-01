@@ -4,6 +4,8 @@ OVERCLOCK
 	FIRE_RATE_FACTOR = 50%
 	POWER_USE_FACTOR = 200%
 	TURRET_DISTANCE = .4//调整超频时炮塔坐标
+	BEAM_SWEEP_ANGLE = 0.5d
+	BEAM_SWEEP_INTERVAL = 1.0
 }
 HEAT_TO_RESOURCE = &<./Data/statuses/heat/heat.rules>/STATUS_TO_RESOURCE_RATIO
 HEAT_TO_STATUS = &<./Data/statuses/heat/heat.rules>/RESOURCE_TO_STATUS_RATIO
@@ -152,7 +154,7 @@ Part : <./Data/ships/terran/base_large_part_terran_overclock.rules>/Part
 			ResourceType = battery
 			MaxResources = 16000
 			ReceiveResourceMediaEffects = &/COMMON_EFFECTS/PowerDeliver
-			ToggleOnResources = &../BeamEmitterLeft_T1/ResourcesUsed
+			ToggleOnResources = &../BeamEmitterLeft/ResourcesUsed
 	ToggleOffResources = (&ToggleOnResources) - 1
 		}
 /* 		BatteryConsumer
@@ -440,430 +442,203 @@ Part : <./Data/ships/terran/base_large_part_terran_overclock.rules>/Part
 		}
 //X1_beam
 
-//禁止充电
-		False
+		NormalBatteryConsumer
 		{
-			Type = StaticToggle
-			ToggleOn = "false"
+			Type = ToggledComponents
+			Toggle = IsOverclocked
+			Invert = true
+			Components
+			{
+				BatteryConsumer
+				{
+					Type = ResourceConsumer
+					ResourceType = battery
+					Storage = BatteryStorage
+					DefaultPriority = &/PRIORITIES/Weapon_Supply
+					ResupplyThreshold = 500
+					OperationalToggle = CommandConsumptionToggle
+				}
+			}
 		}
-ToggledOnBatteryConsumer
-{
-	Type = ToggledComponents
-	Toggle = IsOverclocked
-	Invert = true
-	Components
-	{
-		BatteryConsumer
+
+		OverclockBatteryConsumer
 		{
-			Type = ResourceConsumer
+			Type = ToggledComponents
+			Toggle = IsOverclocked
+			Components
+			{
+				BatteryConsumer
+				{
+					Type = ResourceConsumer
+					ResourceType = battery
+					Storage = BatteryStorage
+					DefaultPriority = &/PRIORITIES/Weapon_Supply
+					ResupplyThreshold = 1
+					OperationalToggle = BatterySupplyAllowed
+					AllowNonOperationalMinPriorityDelivery = false
+				}
+			}
+		}
+
+		BatterySupplyAllowed
+		{
+			Type = MultiToggle
+			Toggles = [CommandConsumptionToggle, {Toggle=BeamEmittersToggle; Invert=true}]
+			Mode = All
+		}
+
+		BatteryFull
+		{
+			Type = MultiResourceStorage
 			ResourceType = battery
-			Storage = BatteryStorage
-			DefaultPriority = &/PRIORITIES/Weapon_Supply
-			ResupplyThreshold = 500
-			OperationalToggle = CommandConsumptionToggle
+			ResourceStorages = [BatteryStorage]
+			ToggleOnResources = &../BatteryStorage/MaxResources
+			ToggleOffResources = (&ToggleOnResources) - 1
 		}
-	}
-}
-ToggledOffBatteryConsumer
-{
-	Type = ToggledComponents
-	Toggle = IsOverclocked
-	Components
-	{
-		BatteryConsumer
+
+		OverclockHasPower
 		{
-			Type = ResourceConsumer
+			Type = MultiToggle
+			Toggles = [IsOverclocked, BatteryStorage]
+			Mode = All
+		}
+
+		OverclockAtFullPower
+		{
+			Type = MultiToggle
+			Toggles = [IsOverclocked, BatteryFull]
+			Mode = All
+		}
+
+		OverclockChargeLatch
+		{
+			Type = ResourceStorage
 			ResourceType = battery
-			Storage = BatteryStorage
-			DefaultPriority = &/PRIORITIES/Weapon_Supply
-			ResupplyThreshold = 500
-			OperationalToggle = False
-			AllowNonOperationalMinPriorityDelivery = false
+			MaxResources = 1
+			ToggleOnResources = 1
+			ToggleOffResources = 0
+			DropResourcesWhenDestroyed = false
 		}
-	}
-}
-//
-//基于电量的档位
-BatteryAtLeast4
-{
-	Type = MultiResourceStorage
-	ResourceType = battery
-	ResourceStorages = [BatteryStorage]
-	ToggleOnResources = 16000
-	ToggleOffResources = 15999
-}
 
-BatteryAtLeast3
-{
-	Type = MultiResourceStorage
-	ResourceType = battery
-	ResourceStorages = [BatteryStorage]
-	ToggleOnResources = 12000
-	ToggleOffResources = 11999
-}
+		OverclockChargeReadyTrigger
+		{
+			Type = ToggleTrigger
+			Toggle = OverclockAtFullPower
+			TriggerWhenOn = true
+			TriggerWhenOff = false
+		}
 
-BatteryAtLeast2
-{
-	Type = MultiResourceStorage
-	ResourceType = battery
-	ResourceStorages = [BatteryStorage]
-	ToggleOnResources = 8000
-	ToggleOffResources = 7999
-}
+		OverclockChargeResetTrigger
+		{
+			Type = ToggleTrigger
+			Toggle = OverclockHasPower
+			TriggerWhenOn = false
+			TriggerWhenOff = true
+		}
 
-BatteryTier4_Current
-{
-	Type = MultiToggle
-	Toggles = [BatteryAtLeast4]
-	Mode = All
-}
-
-BatteryTier3_Current
-{
-	Type = MultiToggle
-	Toggles = [BatteryAtLeast3, {Toggle=BatteryAtLeast4; Invert=true}]
-	Mode = All
-}
-
-BatteryTier2_Current
-{
-	Type = MultiToggle
-	Toggles = [BatteryAtLeast2, {Toggle=BatteryAtLeast3; Invert=true}]
-	Mode = All
-}
-
-BatteryTier1_Current
-{
-	Type = MultiToggle
-	Toggles = [{Toggle=BatteryAtLeast2; Invert=true}]
-	Mode = All
-}
-
-X1Tier1Latched
-{
-	Type = ResourceStorage
-	ResourceType = battery
-	MaxResources = 1
-	ToggleOnResources = 1
-	ToggleOffResources = 0
-	DropResourcesWhenDestroyed = false
-}
-
-X1Tier2Latched : X1Tier1Latched {}
-X1Tier3Latched : X1Tier1Latched {}
-X1Tier4Latched : X1Tier1Latched {}
-
-
-OverclockStartTrigger
-{
-	Type = ToggleTrigger
-	Toggle = IsOverclocked
-	TriggerWhenOn = true
-	TriggerWhenOff = false
-}
-
-X1Tier1_Setter
-{
-	Type = ToggledComponents
-	Toggle = BatteryTier1_Current
-	Components
-	{
-		SetTier
+		SetOverclockCharge
 		{
 			Type = ResourceChange
-			Trigger = OverclockStartTrigger
-			ResourceStorage = X1Tier1Latched
+			Trigger = OverclockChargeReadyTrigger
+			ResourceStorage = OverclockChargeLatch
 			Amount = 1
 		}
-	}
-}
 
-X1Tier2_Setter
-{
-	Type = ToggledComponents
-	Toggle = BatteryTier2_Current
-	Components
-	{
-		SetTier
+		ResetOverclockCharge
 		{
 			Type = ResourceChange
-			Trigger = OverclockStartTrigger
-			ResourceStorage = X1Tier2Latched
-			Amount = 1
+			Trigger = OverclockChargeResetTrigger
+			ResourceStorage = OverclockChargeLatch
+			Amount = -1
 		}
-	}
-}
 
-X1Tier3_Setter
-{
-	Type = ToggledComponents
-	Toggle = BatteryTier3_Current
-	Components
-	{
-		SetTier
+		OverclockCanFire
 		{
-			Type = ResourceChange
-			Trigger = OverclockStartTrigger
-			ResourceStorage = X1Tier3Latched
-			Amount = 1
+			Type = MultiToggle
+			Toggles = [OverclockHasPower, OverclockChargeLatch]
+			Mode = All
 		}
-	}
-}
-
-X1Tier4_Setter
-{
-	Type = ToggledComponents
-	Toggle = BatteryTier4_Current
-	Components
-	{
-		SetTier
-		{
-			Type = ResourceChange
-			Trigger = OverclockStartTrigger
-			ResourceStorage = X1Tier4Latched
-			Amount = 1
-		}
-	}
-}
-
-OverclockEndTrigger
-{
-	Type = ToggleTrigger
-	Toggle = IsOverclocked
-	TriggerWhenOn = false
-	TriggerWhenOff = true
-}
-
-ClearX1Tier1
-{
-	Type = ResourceChange
-	Trigger = OverclockEndTrigger
-	ResourceStorage = X1Tier1Latched
-	Amount = -2147483646
-}
-ClearX1Tier2 : ClearX1Tier1 { ResourceStorage = X1Tier2Latched }
-ClearX1Tier3 : ClearX1Tier1 { ResourceStorage = X1Tier3Latched }
-ClearX1Tier4 : ClearX1Tier1 { ResourceStorage = X1Tier4Latched }
-
-X1TierDebug1
-{
-	Type = Graphics
-	Location = [1, 3.1]
-	OperationalToggle = X1Tier1Latched
-	OperationalDoodad
-	{
-		Layer = "doodads_high"
-		DamageLevels
-		[
-			{
-				File = "overclock_mode1.png"
-				Size = [2, 2.4]
-				//Offset = [0.9, 0]
-			}
-		]
-	}
-}
-
-X1TierDebug2
-{
-	Type = Graphics
-	Location = [1, 3.1]
-	OperationalToggle = X1Tier2Latched
-	OperationalDoodad
-	{
-		Layer = "doodads_high"
-		DamageLevels
-		[
-			{
-				File = "overclock_mode2.png"
-				Size = [2, 2.4]
-				//Offset = [0.9, 0]
-			}
-		]
-	}
-}
-
-X1TierDebug3
-{
-	Type = Graphics
-	Location = [1, 3.1]
-	OperationalToggle = X1Tier3Latched
-	OperationalDoodad
-	{
-		Layer = "doodads_high"
-		DamageLevels
-		[
-			{
-				File = "overclock_mode3.png"
-				Size = [2, 2.4]
-				//Offset = [0.9, 0]
-			}
-		]
-	}
-}
-
-X1TierDebug4
-{
-	Type = Graphics
-	Location = [1, 3.1]
-	OperationalToggle = X1Tier4Latched
-	OperationalDoodad
-	{
-		Layer = "doodads_high"
-		DamageLevels
-		[
-			{
-				File = "overclock_mode4.png"
-				Size = [2, 2.4]
-				//Offset = [0.9, 0]
-			}
-		]
-	}
-}
-//
 
 		WeaponEmitterSelector
 		{
 			Type = ToggleEmitterSelector
 			Toggle = IsOverclocked
 			ToggleOffEmitter = EmitterBaseProxy
-			ToggleOnEmitter = BeamEmitterLeft_T1
+			ToggleOnEmitter = BeamEmitterLeft
 		}
 		BeamEmittersToggle
 		{
 			Type = MultiToggle
-			Toggles =
-			[
-				BeamEmitterLeft_T1, BeamEmitterLeft_T2, BeamEmitterLeft_T3, BeamEmitterLeft_T4,
-				BeamEmitterRight_T1, BeamEmitterRight_T2, BeamEmitterRight_T3, BeamEmitterRight_T4
-			]
+			Toggles = [BeamEmitterLeft, BeamEmitterRight]
 			Mode = Any
 		}
-		BeamEmitterLeft_T1 : <../shots/x1_beams/x1_beam_t1.rules>
+		BeamSweepLeft
 		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier1Latched
-			ChainedTo = TurretLeft
-			FireTrigger = ShootLeftTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft
-			AttachBeamMediaEffectsTo = TurretLeft
+			Type = Oscillator
+			ChainedTo = Turret
+			OperationalToggle = BeamEmitterLeft
 			Location = [0.5, -(&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
+			Angle = -(&~/OVERCLOCK/BEAM_SWEEP_ANGLE)
+			Interval = &~/OVERCLOCK/BEAM_SWEEP_INTERVAL
+			ResetWhenOperational = true
 		}
-		BeamEmitterLeft_T2 : <../shots/x1_beams/x1_beam_t2.rules>
+		BeamSweepVisualLeft
+		{
+			Type = TransformMatch
+			MatchTransformOf = BeamSweepLeft
+			MatchLocationSpeed = Infinity
+			MatchRotationSpeed = Infinity
+			InterpolateLocation = true
+			InterpolateRotation = true
+		}
+		BeamEmitterLeft : <../shots/x1_beams/x1_beam.rules>
 		{
 			Type = BeamEmitter
-			OperationalToggle = X1Tier2Latched
-			ChainedTo = TurretLeft
+			OperationalToggle = IsOverclocked
+			ChainedTo = BeamSweepLeft
 			FireTrigger = ShootLeftTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft
-			AttachBeamMediaEffectsTo = TurretLeft
-			Location = [0.5, -(&~/OVERCLOCK/TURRET_DISTANCE)]
+			GetTargetFrom = Turret
+			Location = [0, 0]
+			AttachBeamMediaEffectsTo = BeamSweepVisualLeft
 			ResourceStorage = BatteryStorage
 			ResourcesUsed = 500
 			MinResourcesUsed = 1
 			Duration = .5
 		}
-		BeamEmitterLeft_T3 : <../shots/x1_beams/x1_beam_t3.rules>
+		BeamSweepRight
 		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier3Latched
-			ChainedTo = TurretLeft
-			FireTrigger = ShootLeftTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft
-			AttachBeamMediaEffectsTo = TurretLeft
-			Location = [0.5, -(&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
-		}
-		BeamEmitterLeft_T4 :<../shots/x1_beams/x1_beam_t4.rules>
-		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier4Latched
-			ChainedTo = TurretLeft
-			FireTrigger = ShootLeftTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft
-			AttachBeamMediaEffectsTo = TurretLeft
-			Location = [0.5, -(&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
-		}		
-		BeamEmitterRight_T1 : <../shots/x1_beams/x1_beam_t1.rules>
-		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier1Latched
-			ChainedTo = TurretRight
-			FireTrigger = ShootRightTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft//统一获取目标
-			AttachBeamMediaEffectsTo = TurretRight
+			Type = Oscillator
+			ChainedTo = Turret
+			OperationalToggle = BeamEmitterRight
 			Location = [0.5, (&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
+			Angle = (&~/OVERCLOCK/BEAM_SWEEP_ANGLE)
+			Interval = &~/OVERCLOCK/BEAM_SWEEP_INTERVAL
+			ResetWhenOperational = true
 		}
-		BeamEmitterRight_T2 :  <../shots/x1_beams/x1_beam_t2.rules>
+		BeamSweepVisualRight
+		{
+			Type = TransformMatch
+			MatchTransformOf = BeamSweepRight
+			MatchLocationSpeed = Infinity
+			MatchRotationSpeed = Infinity
+			InterpolateLocation = true
+			InterpolateRotation = true
+		}
+		BeamEmitterRight : <../shots/x1_beams/x1_beam.rules>
 		{
 			Type = BeamEmitter
-			OperationalToggle = X1Tier2Latched
-			ChainedTo = TurretRight
+			OperationalToggle = IsOverclocked
+			ChainedTo = BeamSweepRight
 			FireTrigger = ShootRightTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft//统一获取目标
-			AttachBeamMediaEffectsTo = TurretRight
-			Location = [0.5, (&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
-		}
-		BeamEmitterRight_T3 :  <../shots/x1_beams/x1_beam_t3.rules>
-		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier3Latched
-			ChainedTo = TurretRight
-			FireTrigger = ShootRightTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft//统一获取目标
-			AttachBeamMediaEffectsTo = TurretRight
-			Location = [0.5, (&~/OVERCLOCK/TURRET_DISTANCE)]
-			ResourceStorage = BatteryStorage
-			ResourcesUsed = 500
-			MinResourcesUsed = 1
-			Duration = .5
-		}
-		BeamEmitterRight_T4 :  <../shots/x1_beams/x1_beam_t4.rules>
-		{
-			Type = BeamEmitter
-			OperationalToggle = X1Tier4Latched
-			ChainedTo = TurretRight
-			FireTrigger = ShootRightTriggerProxy_Overclocked
-			GetTargetFrom = TurretLeft//统一获取目标
-			AttachBeamMediaEffectsTo = TurretRight
-			Location = [0.5, (&~/OVERCLOCK/TURRET_DISTANCE)]
+			GetTargetFrom = Turret
+			Location = [0, 0]
+			AttachBeamMediaEffectsTo = BeamSweepVisualRight
 			ResourceStorage = BatteryStorage
 			ResourcesUsed = 500
 			MinResourcesUsed = 1
 			Duration = .5
 		}
 
-		BeamEmitterLeft_AnyTier
-		{
-			Type = MultiToggle
-			Toggles = [BeamEmitterLeft_T1, BeamEmitterLeft_T2, BeamEmitterLeft_T3, BeamEmitterLeft_T4]
-			Mode = Any
-		}
-		BeamEmitterRight_AnyTier
-		{
-			Type = MultiToggle
-			Toggles = [BeamEmitterRight_T1, BeamEmitterRight_T2, BeamEmitterRight_T3, BeamEmitterRight_T4]
-			Mode = Any
-		}
 
 		TurretLeft
 		{
@@ -878,7 +653,7 @@ X1TierDebug4
 			RotateSpeed = 45d
 			FireThresholdAngle = 1d
 			AIFirepowerRating = &~/Part/StatsByCategory/0/Stats/DamagePerSecond
-			Emitter = BeamEmitterLeft_T1//EmitterBaseProxy // Doesn't actually fire; only used for targeting.
+			Emitter = BeamEmitterLeft//EmitterBaseProxy // Doesn't actually fire; only used for targeting.
 			//HoldTargetAfterCancel = &../NonOverclockedComponents/Components/EmitterBase/FireDelay
 			AutoTargetCrewSafetyDist = 8
 
@@ -922,8 +697,8 @@ X1TierDebug4
 			RotateSpeed = 45d
 			FireThresholdAngle = 1d
 			AIFirepowerRating = &~/Part/StatsByCategory/0/Stats/DamagePerSecond
-			Emitter = BeamEmitterRight_T1//EmitterBaseProxy // Doesn't actually fire; only used for targeting.
-			TargetingEmitter = BeamEmitterLeft_T1//
+			Emitter = BeamEmitterRight//EmitterBaseProxy // Doesn't actually fire; only used for targeting.
+			TargetingEmitter = BeamEmitterLeft//
 			HoldTargetAfterCancel = &../NonOverclockedComponents/Components/EmitterBase/FireDelay
 			AutoTargetCrewSafetyDist = 8
 			
@@ -1166,10 +941,11 @@ X1TierDebug4
 		}
 		ShootLeftTriggerProxy_Overclocked : ShootLeftTriggerProxy
 		{
-			ProxyToggle = IsOverclocked
+			ProxyToggle = OverclockCanFire
 		}
-		ShootLeftTriggerProxy_NonOverclocked : ShootLeftTriggerProxy_Overclocked
+		ShootLeftTriggerProxy_NonOverclocked : ShootLeftTriggerProxy
 		{
+			ProxyToggle = IsOverclocked
 			InvertProxyToggle = true
 		}
 
@@ -1180,10 +956,11 @@ X1TierDebug4
 		}
 		ShootRightTriggerProxy_Overclocked : ShootRightTriggerProxy
 		{
-			ProxyToggle = IsOverclocked
+			ProxyToggle = OverclockCanFire
 		}
-		ShootRightTriggerProxy_NonOverclocked : ShootRightTriggerProxy_Overclocked
+		ShootRightTriggerProxy_NonOverclocked : ShootRightTriggerProxy
 		{
+			ProxyToggle = IsOverclocked
 			InvertProxyToggle = true
 		}
 
@@ -2056,17 +1833,19 @@ WeaponSpriteRight_OverclockedToggle
 				{
 				HeatGeneration = (&~/OVERCLOCK/FIRING_HEAT_PER_SECOND)
 		
-				BaseDamage = &<../shots/x1_beams/x1_beam_t1.rules>/HitOperational/HitEffects/0/Damage/BaseValue
-				DamagePerShotNear = (&BaseDamage) * (&<../shots/x1_beams/x1_beam_t1.rules>/HitEffectsScaleOverRange/0)
-				DamagePerShotFar = (&BaseDamage) * (&<../shots/x1_beams/x1_beam_t1.rules>/HitEffectsScaleOverRange/1)
-				DamageRange = [(&../DamagePerShotNear) * 10, (&../DamagePerShotFar) * 10, (&<../shots/x1_beams/x1_beam_t4.rules>/HitOperational/HitEffects/0/Damage/BaseValue) * 10]
-				HitInterval = &<../shots/x1_beams/x1_beam_t1.rules>/HitInterval
+				BaseDamage = &<../shots/x1_beams/x1_beam.rules>/HitOperational/HitEffects/0/Damage/BaseValue
+				DamagePerShotNear = (&BaseDamage) * (&<../shots/x1_beams/x1_beam.rules>/HitEffectsScaleOverRange/0)
+				DamagePerShotFar = (&BaseDamage) * (&<../shots/x1_beams/x1_beam.rules>/HitEffectsScaleOverRange/1)
+				BeamDuration = &~/Part/Components/BeamEmitterLeft/Duration
+				BeamCycle = &~/Part/Components/ShootSynchronizedComponents_Overclocked/Components/FireTimer/Duration
+				DamageRange = [(&../DamageContinuousNear) * (&../BeamDuration), (&../DamageContinuousFar) * (&../BeamDuration) / (&../BeamCycle), (&../DamageContinuousNear) * (&../BeamDuration) / (&../BeamCycle)]
+				HitInterval = &<../shots/x1_beams/x1_beam.rules>/HitInterval
 				DamageContinuousNear = (&DamagePerShotNear) / (&HitInterval)
 				DamageContinuousFar = (&DamagePerShotFar) / (&HitInterval)
-				Range = &<../shots/x1_beams/x1_beam_t1.rules>/Range
+				Range = &<../shots/x1_beams/x1_beam.rules>/Range
 				Arc = deg(&~/Part/Components/Turret/FiringArc)
 				ShotSpeed = Infinity
-				PowerPerShot = (&~/Part/Components/BeamEmitterLeft_T1/ResourcesUsed) / 1000
+				PowerPerShot = (&~/Part/Components/BeamEmitterLeft/ResourcesUsed) / 1000
 				PowerUsageContinuous = (&PowerPerShot) / (&~/Part/Components/ShootSynchronizedComponents_Overclocked/Components/FireTimer/Duration)
 				}
 			}
