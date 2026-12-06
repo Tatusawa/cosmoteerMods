@@ -36,8 +36,9 @@ Components
 	{
 		Type = PenetratingHit
 		FactorEffectsWith = Targetable
-		SourceShipLowCollisions = false////高部件子弹无视低层图层碰撞
-		FriendlyShipHighCollisions = false
+		SourceShipLowCollisions = false
+		SourceShipHighCollisions = true
+		FriendlyShipHighCollisions = true
 		CrewCollisions = {Enemies=true; Junk=true}
 		HitCrew = &HitOperational
 

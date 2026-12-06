@@ -1,7 +1,7 @@
 ID = AkemiKazuki.future_tank_x1
 Name = "Future_Tank_X1"
-Version = 1.2.3
-CompatibleGameVersions = ["0.30.5"]
+Version = 1.2.5
+CompatibleGameVersions = ["0.30.5a"]
 ModifiesMultiplayer = true
 Author = "AkemiKazuki"
 Logo = "logo.png"

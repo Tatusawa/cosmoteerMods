@@ -168,7 +168,7 @@ HitOperational
 	[
 		{
 			Type = Damage
-			Damage = { BaseValue= 12000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
+			Damage = { BaseValue= 10000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
 			Filter
 			{
 				Enemies = false
@@ -189,7 +189,7 @@ HitOperational
 		}
 		{
 			Type = Damage
-			Damage = { BaseValue=10000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
+			Damage = { BaseValue=8000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
 			Filter
 			{
 				Friendlies = false
@@ -280,7 +280,7 @@ HitStructural
 	[
 		{
 			Type = Damage
-			Damage = { BaseValue=12000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
+			Damage = { BaseValue=5000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
 			Filter
 			{
 				Enemies = false
@@ -299,7 +299,7 @@ HitStructural
 		}
 		{
 			Type = Damage
-			Damage = { BaseValue=10000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
+			Damage = { BaseValue=4000 * (&~/HitInterval); BuffType=ElectronBuff; BuffMode=Multiply; EffectScaleExponent=1; }
 			Filter
 			{
 				Friendlies = false
