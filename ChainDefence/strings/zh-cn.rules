@@ -1,0 +1,21 @@
+__Name = "中文"
+__DebugOnly = false
+
+Parts
+{
+	ChainDefenceDeck = "甲板链式点防御"
+	ChainDefenceDeckIcon = &ChainDefenceDeck
+	ChainDefenceDeckDesc = "甲板链炮使用点防御弹丸，可拦截导弹、太空雷和炮弹。整套供弹系统耗空后，须把炮内及接通的外接弹仓补满才能继续开火。"
+	ChainDefenceDeckOverclockDesc = "以普通模式的两倍射速发射带火光曳迹的高级点防御弹丸。"
+	DefenceAmmoStorage = "近防弹药箱"
+	DefenceAmmoStorageIcon = &DefenceAmmoStorage
+	DefenceAmmoStorageDesc = "储存 144 单位弹药，四侧均可接原版链炮或甲板链式点防御，并同时供弹。弹药箱之间不能互相供弹。被摧毁时库存弹药会殉爆，存得越多，伤害越高。所有相连炮塔停火且炮管停转后，船员即可补弹。甲板炮的供弹系统彻底耗空后，必须全部补满才能继续开火。"
+	DefenceAmmoStorageOverclockDesc = "超频时弹药容量增至 288 单位，每补入或送出 1 单位弹药产生 50 热量。"
+}
+
+StatCategories
+{
+	ChainDefenceDeck = "甲板链式点防御"
+	ChainDefenceDeckOverclocked = "甲板链式点防御（超频）"
+	DefenceAmmoStorageOverclocked = "近防弹药箱（超频）"
+}

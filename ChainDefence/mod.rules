@@ -1,0 +1,30 @@
+ID = AkemiKazuki.chaindefence
+Name = "Chain Defence"
+Version = 1.0.2
+CompatibleGameVersions = ["0.30.5a"]
+ModifiesMultiplayer = true
+Author = "AkemiKazuki"
+Logo = "logo.png"
+Description =
+"加入甲板链式点防御和近防弹药箱。甲板炮可拦截导弹、太空雷和炮弹，弹药耗尽后须补满供弹系统才能继续开火。弹药箱可从四侧同时为相邻的链炮或甲板炮供弹，普通容量为 144，超频容量为 288。弹药箱被摧毁时，库存越多，殉爆伤害越高。\n\n战役中，解锁甲板炮需要链炮和点防御科技，弹药箱需要链炮科技。两者的超频都需要各自的基础科技和热能管理。\n\n"\
+"Adds Deck Chain Defence and Point Defence Ammo Storage. The deck gun intercepts missiles, mines, and shells. If its feed system runs dry, it must refill before firing again. Each ammo box can feed adjacent Chain Guns or deck guns from all four sides and holds 144 rounds, or 288 when overclocked. The more ammo a destroyed box contains, the stronger its explosion.\n\nIn Career, the deck gun requires Chain Gun and Point Defence research. The ammo box requires Chain Gun research. Each overclock upgrade also requires its own base technology and Heat Management."
+
+StringsFolder = "strings"
+
+Actions
+[
+	{
+		Action = AddMany
+		AddTo = "<ships/terran/terran.rules>/Terran/Parts"
+		ManyToAdd
+		[
+			&<ChainDefence/chaindefence_deck.rules>/Part
+			&<ChainDefence/defence_ammo_storage/defence_ammo_storage.rules>/Part
+		]
+	}
+	{
+		Action = AddMany
+		AddTo = "<modes/career/techs.rules>/Techs"
+		ManyToAdd = &<techs.rules>/Techs
+	}
+]

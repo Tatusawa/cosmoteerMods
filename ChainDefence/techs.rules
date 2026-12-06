@@ -1,0 +1,68 @@
+DECK_PART = &<ChainDefence/chaindefence_deck.rules>/Part
+
+AMMO_STORAGE_PART = &<ChainDefence/defence_ammo_storage/defence_ammo_storage.rules>/Part
+
+POINT_DEFENCE_PART = &<./Data/ships/terran/point_defense/point_defense.rules>/Part
+
+Techs
+[
+	{
+		ID = AkemiKazuki.point_defence
+		NameKey = &~/POINT_DEFENCE_PART/NameKey
+		DescriptionKey = &~/POINT_DEFENCE_PART/DescriptionKey
+		Icon = &~/POINT_DEFENCE_PART/EditorIcon
+		EditorGroups = ["Defenses"]
+		PartsUnlocked = [&~/POINT_DEFENCE_PART/ID]
+		Cost = 0
+	}
+	{
+		ID = AkemiKazuki.chaindefence_deck
+		NameKey = &~/DECK_PART/NameKey
+		DescriptionKey = &~/DECK_PART/DescriptionKey
+		Icon = &~/DECK_PART/EditorIcon
+		EditorGroups = ["Defenses"]
+		PartsUnlocked = [&~/DECK_PART/ID]
+		Cost = 10000
+		Prerequisites = [cosmoteer.chaingun, AkemiKazuki.point_defence]
+	}
+	{
+		ID = AkemiKazuki.chaindefence_deck_overclock
+		Categories = [overclock]
+		NameKey = "StatCategories/ChainDefenceDeckOverclocked"
+		DescriptionKey = "Parts/ChainDefenceDeckOverclockDesc"
+		Icon = &~/DECK_PART/EditorIcon
+		SecondaryIcon = &<./Data/modes/career/techs.rules>/OverclockIcon
+		EditorGroups = ["Defenses"]
+		ToggleChoicesUnlocked
+		[
+			{ PartID=&~/DECK_PART/ID; ToggleID=thermal_overclock; Mode=1; }
+		]
+		Cost = 50000
+		Prerequisites = [AkemiKazuki.chaindefence_deck, cosmoteer.heat_management]
+	}
+	{
+		ID = AkemiKazuki.defence_ammo_storage
+		NameKey = &~/AMMO_STORAGE_PART/NameKey
+		DescriptionKey = &~/AMMO_STORAGE_PART/DescriptionKey
+		Icon = &~/AMMO_STORAGE_PART/EditorIcon
+		EditorGroups = ["Defenses"]
+		PartsUnlocked = [&~/AMMO_STORAGE_PART/ID]
+		Cost = 1000
+		Prerequisites = [cosmoteer.chaingun]
+	}
+	{
+		ID = AkemiKazuki.defence_ammo_storage_overclock
+		Categories = [overclock]
+		NameKey = "StatCategories/DefenceAmmoStorageOverclocked"
+		DescriptionKey = "Parts/DefenceAmmoStorageOverclockDesc"
+		Icon = &~/AMMO_STORAGE_PART/EditorIcon
+		SecondaryIcon = &<./Data/modes/career/techs.rules>/OverclockIcon
+		EditorGroups = ["Defenses"]
+		ToggleChoicesUnlocked
+		[
+			{ PartID=&~/AMMO_STORAGE_PART/ID; ToggleID=thermal_overclock; Mode=1; }
+		]
+		Cost = 10000
+		Prerequisites = [AkemiKazuki.defence_ammo_storage, cosmoteer.heat_management]
+	}
+]

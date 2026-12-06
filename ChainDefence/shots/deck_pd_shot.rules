@@ -1,0 +1,16 @@
+BASE = &<./Data/shots/pd_shot/pd_shot.rules>
+
+ID = "AkemiKazuki.deck_pd_shot"
+Range = &BASE/Range
+IdealRange = &BASE/IdealRange
+Speed = &BASE/Speed
+ReceivableBuffs = &BASE/ReceivableBuffs
+
+Components : BASE/Components
+{
+	Hit : ^/0/Hit
+	{
+		FriendlyShipLowCollisions = false
+		FriendlyShipHighCollisions = false
+	}
+}

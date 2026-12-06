@@ -1,0 +1,21 @@
+__Name = "English"
+__DebugOnly = false
+
+Parts
+{
+	ChainDefenceDeck = "Deck Chain Defence"
+	ChainDefenceDeckIcon = &ChainDefenceDeck
+	ChainDefenceDeckDesc = "A deck-mounted chain weapon that fires point-defence rounds to intercept missiles, mines, and shells. Once its feed system runs empty, firing is locked until the weapon and connected magazines are full."
+	ChainDefenceDeckOverclockDesc = "Fires advanced point-defence rounds with fiery tracers at twice the standard firing rate."
+	DefenceAmmoStorage = "Point Defence Ammo Storage"
+	DefenceAmmoStorageIcon = &DefenceAmmoStorage
+	DefenceAmmoStorageDesc = "Stores 144 rounds and can feed adjacent Chain Guns or Deck Chain Defences from all four sides. Ammo compartments cannot feed one another. Stored ammo explodes when the compartment is destroyed, with greater damage at higher stock levels. Crew can refill it once all connected guns stop firing and their barrels stop spinning. After a Deck Chain Defence runs its feed system dry, it waits for the entire system to refill before firing again."
+	DefenceAmmoStorageOverclockDesc = "Overclocking doubles ammo capacity to 288 rounds. Each round received or fed to a weapon generates 50 heat."
+}
+
+StatCategories
+{
+	ChainDefenceDeck = "Deck Chain Defence"
+	ChainDefenceDeckOverclocked = "Deck Chain Defence (Overclocked)"
+	DefenceAmmoStorageOverclocked = "Point Defence Ammo Storage (Overclocked)"
+}

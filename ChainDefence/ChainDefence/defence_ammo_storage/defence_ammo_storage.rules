@@ -1,0 +1,1481 @@
+AMMO_CAPACITY = 144
+OVERCLOCK_AMMO_CAPACITY = 2 * (&AMMO_CAPACITY)
+OVERCLOCK_HEAT_PER_AMMO = 50
+HEAT_TO_RESOURCE = &<./Data/statuses/heat/heat.rules>/STATUS_TO_RESOURCE_RATIO
+AMMO_TINT = [196, 147, 82, 255]
+
+// The 4x4 pipe sprites meet the neighboring gun's fifth row at our third row.
+LEFT_PORT
+{
+	Probe = [-1, 2]
+	Area = [-1, 2, 1, 1]
+	Upright { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 0; Right = 0; Bottom = 4; }
+	Reversed { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 2; Right = 0; Top = 1; }
+}
+RIGHT_PORT
+{
+	Probe = [4, 2]
+	Area = [4, 2, 1, 1]
+	Upright { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 0; Left = 4; Bottom = 4; }
+	Reversed { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 2; Left = 4; Top = 1; }
+}
+
+TOP_PORT
+{
+	Probe = [1, -1]
+	Area = [1, -1, 1, 1]
+	Clockwise { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 1; Left = 0; Bottom = 0; }
+	Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 3; Right = 3; Bottom = 0; }
+}
+
+BOTTOM_PORT
+{
+	Probe = [1, 4]
+	Area = [1, 4, 1, 1]
+	Clockwise { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 1; Left = 0; Top = 4; }
+	Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]; Rot = 3; Right = 3; Top = 4; }
+}
+
+LEFT_ALT_PORT
+{
+	Probe = [-1, 1]
+	Area = [-1, 1, 1, 1]
+	Upright : ~/LEFT_PORT/Upright { Bottom = 3; }
+	Reversed : ~/LEFT_PORT/Reversed { Top = 0; }
+}
+RIGHT_ALT_PORT
+{
+	Probe = [4, 1]
+	Area = [4, 1, 1, 1]
+	Upright : ~/RIGHT_PORT/Upright { Bottom = 3; }
+	Reversed : ~/RIGHT_PORT/Reversed { Top = 0; }
+}
+TOP_ALT_PORT
+{
+	Probe = [2, -1]
+	Area = [2, -1, 1, 1]
+	Clockwise : ~/TOP_PORT/Clockwise { Left = 1; }
+	Counterclockwise : ~/TOP_PORT/Counterclockwise { Right = 4; }
+}
+BOTTOM_ALT_PORT
+{
+	Probe = [2, 4]
+	Area = [2, 4, 1, 1]
+	Clockwise : ~/BOTTOM_PORT/Clockwise { Left = 1; }
+	Counterclockwise : ~/BOTTOM_PORT/Counterclockwise { Right = 4; }
+}
+
+Part : <./Data/ships/terran/base_part_terran_overclock.rules>/Part
+{
+	ID = AkemiKazuki.defence_ammo_storage
+	OtherIDs = [AkemiKazuki.defense_ammo_storage]
+	NameKey = "Parts/DefenceAmmoStorage"
+	IconNameKey = "Parts/DefenceAmmoStorageIcon"
+	DescriptionKey = "Parts/DefenceAmmoStorageDesc"
+	EditorParentParts = [AkemiKazuki.chaindefence_deck, cosmoteer.chaingun]
+	Resources
+	[
+		[steel, 120]
+		[coil, 120]
+	]
+	Size = [4, 4]
+	MaxHealth = 4000
+	TypeCategories = [storage]
+	SignificanceToggle = ScorchedToggle
+	FlipHRotate = [0, 1, 2, 3]
+	FlipVRotate = [0, 1, 2, 3]
+	IgnoreRotationForMirroredSelection = true
+	BlockedTravelCells
+	[
+		[1, 1]
+		[1, 2]
+		[2, 1]
+		[2, 2]
+	]
+	ForceManhattanPathInPart = true
+	AllowedDoorLocations
+	[
+		[-1, 0]
+		[-1, 3]
+		[4, 0]
+		[4, 3]
+		[0, -1]
+		[3, -1]
+		[0, 4]
+		[3, 4]
+	]
+	ProhibitRects
+	[
+		[heat_management, &~/LEFT_PORT/Area]
+		[heat_management, &~/RIGHT_PORT/Area]
+		[heat_management, &~/TOP_PORT/Area]
+		[heat_management, &~/BOTTOM_PORT/Area]
+		[heat_management, &~/LEFT_ALT_PORT/Area]
+		[heat_management, &~/RIGHT_ALT_PORT/Area]
+		[heat_management, &~/TOP_ALT_PORT/Area]
+		[heat_management, &~/BOTTOM_ALT_PORT/Area]
+	]
+	EditorIcon
+	{
+		Texture
+		{
+			File = "icon.png"
+			SampleMode = Linear
+		}
+		Size = [72, 72]
+	}
+
+	Components : ^/0/Components
+	{
+		PowerToggle
+		{
+			Type = UIToggle
+			ToggleID = "on_off"
+			Default = 1
+			RequiresCommand = false
+		}
+		ScorchedToggle
+		{
+			Type = StatusToggle
+			StatusType = cosmoteer.scorched
+			MinStatusValue = 1
+			Invert = true
+		}
+		StorageOnline
+		{
+			Type = MultiToggle
+			Toggles = [PowerToggle, ScorchedToggle, &~/Part/^/0/OVERCLOCK_OPERATIONAL]
+			Mode = All
+		}
+		IsOperational
+		{
+			Type = MultiToggle
+			Toggles = [StorageOnline, AmmoReceiverStorage]
+			Mode = All
+		}
+		OverclockStateValue
+		{
+			Type = ToggleValueSelector
+			Toggle = OverclockModeToggle
+			ToggleOffValue = Zero
+			ToggleOnValue = One
+		}
+		Zero { Type = StaticValue; Value = 0; }
+		One { Type = StaticValue; Value = 1; }
+		Never { Type = StaticToggle; ToggleOn = false; }
+
+		AmmoStorage
+		{
+			Type = ResourceStorage
+			ResourceType = bullet
+			MaxResources = &~/AMMO_CAPACITY
+			StartingResources = 0
+			DoResourceDeathEffects = false
+			SuppliesResources = false
+			IsIntermediateStorage = true
+			AllowManualReceiveToggle = Never
+		}
+		// Building another part on the ship must not shrink an active ammo bay.
+		ShipConstructionStarted : ^/0/ShipConstructionStarted
+		{
+			Toggle = Never
+		}
+		OverclockAmmoCapacity
+		{
+			Type = ToggledComponents
+			Toggle = IsOverclocked
+			Components
+			{
+				OverclockAmmoStorage
+				{
+					Type = ResourceStorage
+					ResourceType = bullet
+					MaxResources = (&~/OVERCLOCK_AMMO_CAPACITY) - (&~/AMMO_CAPACITY)
+					StartingResources = 0
+					DoResourceDeathEffects = false
+					SuppliesResources = false
+					IsIntermediateStorage = true
+					AllowManualReceiveToggle = Never
+					DropResourcesWhenRemoved = true
+				}
+			}
+		}
+		OverclockAmmoStorageProxy
+		{
+			Type = ResourceStorageProxy
+			ResourceType = bullet
+			ProxyToggle = IsOverclocked
+			ComponentID = OverclockAmmoStorage
+			AllowManualReceiveToggle = Never
+		}
+		AmmoReceiverStorage
+		{
+			Type = MultiResourceStorage
+			ResourceType = bullet
+			ResourceStorages = [AmmoStorage, OverclockAmmoStorageProxy]
+			AddMode = InOrder
+			RemoveMode = InReverseOrder
+			SuppliesResources = false
+			AllowManualReceiveToggle = CanRefillAmmo
+			ToggleOnResources = 1
+			ToggleOffResources = 0
+			ReceiveResourceMediaEffects = &/COMMON_EFFECTS/AmmoDeliver
+		}
+		AmmoConsumer
+		{
+			Type = ResourceConsumer
+			ResourceType = bullet
+			Storage = AmmoReceiverStorage
+			DefaultPriority = &/PRIORITIES/Weapon_Supply
+			ResupplyThreshold = 1
+			OperationalToggle = CanRefillAmmo
+			AllowNonOperationalMinPriorityDelivery = false
+		}
+
+		AmmoFull
+		{
+			Type = ThresholdToggle
+			ValueFrom = AmmoReceiverStorage
+			MinAmount = 100%
+		}
+		AmmoEmpty
+		{
+			Type = ThresholdToggle
+			ValueFrom = AmmoReceiverStorage
+			MaxAmount = 0
+		}
+		CanRefillAmmo
+		{
+			Type = MultiToggle
+			Toggles = [StorageOnline, {Toggle=ConnectedGunBlocksRefill; Invert=true}, {Toggle=AmmoFull; Invert=true}]
+			Mode = All
+		}
+
+		LeftDefenceConnected
+		{
+			Type = ToggleProxy
+			PartLocation = &~/LEFT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/LEFT_PORT/Upright; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/LEFT_PORT/Reversed; ComponentID = ScorchedToggle; }
+			]
+		}
+		RightDefenceConnected
+		{
+			Type = ToggleProxy
+			PartLocation = &~/RIGHT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/RIGHT_PORT/Upright; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/RIGHT_PORT/Reversed; ComponentID = ScorchedToggle; }
+			]
+		}
+		LeftGunReloading
+		{
+			Type = ToggleProxy
+			PartLocation = &~/LEFT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/LEFT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/LEFT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		RightGunReloading
+		{
+			Type = ToggleProxy
+			PartLocation = &~/RIGHT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/RIGHT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/RIGHT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		LeftGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/LEFT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/LEFT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/LEFT_PORT/Upright { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/LEFT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/LEFT_PORT/Reversed { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		RightGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/RIGHT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/RIGHT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/RIGHT_PORT/Upright { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/RIGHT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/RIGHT_PORT/Reversed { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		TopGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/TOP_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/TOP_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/TOP_PORT/Clockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/TOP_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/TOP_PORT/Counterclockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		BottomGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/BOTTOM_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/BOTTOM_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/BOTTOM_PORT/Clockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/BOTTOM_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/BOTTOM_PORT/Counterclockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		LeftAltGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/LEFT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/LEFT_ALT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/LEFT_ALT_PORT/Upright { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/LEFT_ALT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/LEFT_ALT_PORT/Reversed { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		RightAltGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/RIGHT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Upright { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Reversed { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		TopAltGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/TOP_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/TOP_ALT_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/TOP_ALT_PORT/Clockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/TOP_ALT_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/TOP_ALT_PORT/Counterclockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		BottomAltGunBlocksRefill
+		{
+			Type = ToggleProxy
+			PartLocation = &~/BOTTOM_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Clockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoDeliveryBlocked; }
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Counterclockwise { IDs = [cosmoteer.chaingun]; } ComponentID = GunIsFiring; }
+			]
+		}
+		ConnectedGunBlocksRefill
+		{
+			Type = MultiToggle
+			Toggles = [LeftGunBlocksRefill, RightGunBlocksRefill, TopGunBlocksRefill, BottomGunBlocksRefill, LeftAltGunBlocksRefill, RightAltGunBlocksRefill, TopAltGunBlocksRefill, BottomAltGunBlocksRefill]
+			Mode = Any
+		}
+		ConnectedGunReloading
+		{
+			Type = MultiToggle
+			Toggles = [LeftGunReloading, RightGunReloading, TopGunReloading, BottomGunReloading, LeftAltGunReloading, RightAltGunReloading, TopAltGunReloading, BottomAltGunReloading]
+			Mode = Any
+		}
+		SupplyLeft
+		{
+			Type = MultiToggle
+			Toggles = [StorageOnline, LeftDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+			Mode = All
+		}
+		SupplyRight
+		{
+			Type = MultiToggle
+			Toggles = [StorageOnline, RightDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+			Mode = All
+		}
+		LeftDefenceAmmoStorage
+		{
+			Type = ResourceStorageProxy
+			ResourceType = bullet
+			ProxyToggle = SupplyLeft
+			AllowManualReceiveToggle = Never
+			PartLocation = &~/LEFT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/LEFT_PORT/Upright; ComponentID = AmmoStorageRight; }
+				{ PartCriteria = &~/LEFT_PORT/Reversed; ComponentID = AmmoStorageLeft; }
+			]
+		}
+		RightDefenceAmmoStorage
+		{
+			Type = ResourceStorageProxy
+			ResourceType = bullet
+			ProxyToggle = SupplyRight
+			AllowManualReceiveToggle = Never
+			PartLocation = &~/RIGHT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/RIGHT_PORT/Upright; ComponentID = AmmoStorageLeft; }
+				{ PartCriteria = &~/RIGHT_PORT/Reversed; ComponentID = AmmoStorageRight; }
+			]
+		}
+		AmmoLoaderLeft
+		{
+			Type = ResourceConverter
+			OperationalToggle = SupplyLeft
+			FromStorage = AmmoReceiverStorage
+			ToStorage = LeftDefenceAmmoStorage
+			FromQuantity = 1
+			ToQuantity = 1
+			Interval = 1 / (&/Simulation/PhysicsUpdatesPerSecond)
+			CheckResourceLimits = true
+		}
+		AmmoLoaderRight
+		{
+			Type = ResourceConverter
+			OperationalToggle = SupplyRight
+			FromStorage = AmmoReceiverStorage
+			ToStorage = RightDefenceAmmoStorage
+			FromQuantity = 1
+			ToQuantity = 1
+			Interval = 1 / (&/Simulation/PhysicsUpdatesPerSecond)
+			CheckResourceLimits = true
+		}
+
+		LeftMagConnectionProvider
+		{
+			Type = AreaBuffProvider
+			BlueprintsOnly = true
+			BuffType = ChaingunMagConnection
+			BuffArea = &~/LEFT_PORT/Area
+			Criterias = [&~/LEFT_PORT/Upright, &~/LEFT_PORT/Reversed]
+		}
+		RightMagConnectionProvider
+		{
+			Type = AreaBuffProvider
+			BlueprintsOnly = true
+			BuffType = ChaingunMagConnection
+			BuffArea = &~/RIGHT_PORT/Area
+			Criterias = [&~/RIGHT_PORT/Upright, &~/RIGHT_PORT/Reversed]
+		}
+		LeftPipe
+		{
+			Type = Sprite
+			OperationalToggle = LeftDefenceConnected
+			Location = [2, 2]
+			Layer = "doodads_low"
+			AtlasSprite { File = "pipeL.png"; Size = [4, 4]; }
+		}
+		RightPipe
+		{
+			Type = Sprite
+			OperationalToggle = RightDefenceConnected
+			Location = [2, 2]
+			Layer = "doodads_low"
+			AtlasSprite { File = "pipeR.png"; Size = [4, 4]; }
+		}
+
+		TopDefenceConnected : LeftDefenceConnected
+		{
+			PartLocation = &~/TOP_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/TOP_PORT/Clockwise; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/TOP_PORT/Counterclockwise; ComponentID = ScorchedToggle; }
+			]
+		}
+		TopGunReloading : LeftGunReloading
+		{
+			PartLocation = &~/TOP_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/TOP_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/TOP_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyTop : SupplyLeft
+		{
+			Toggles = [StorageOnline, TopDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		TopDefenceAmmoStorage : LeftDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyTop
+			PartLocation = &~/TOP_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/TOP_PORT/Clockwise; ComponentID = AmmoStorageRight; }
+				{ PartCriteria = &~/TOP_PORT/Counterclockwise; ComponentID = AmmoStorageLeft; }
+			]
+		}
+		AmmoLoaderTop : AmmoLoaderLeft
+		{
+			OperationalToggle = SupplyTop
+			ToStorage = TopDefenceAmmoStorage
+		}
+		TopMagConnectionProvider : LeftMagConnectionProvider
+		{
+			BuffArea = &~/TOP_PORT/Area
+			Criterias = [&~/TOP_PORT/Clockwise, &~/TOP_PORT/Counterclockwise]
+		}
+		TopPipe : LeftPipe
+		{
+			OperationalToggle = TopDefenceConnected
+			Rotation = 90d
+		}
+
+		BottomDefenceConnected : RightDefenceConnected
+		{
+			PartLocation = &~/BOTTOM_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/BOTTOM_PORT/Clockwise; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/BOTTOM_PORT/Counterclockwise; ComponentID = ScorchedToggle; }
+			]
+		}
+		BottomGunReloading : RightGunReloading
+		{
+			PartLocation = &~/BOTTOM_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/BOTTOM_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/BOTTOM_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyBottom : SupplyRight
+		{
+			Toggles = [StorageOnline, BottomDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		BottomDefenceAmmoStorage : RightDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyBottom
+			PartLocation = &~/BOTTOM_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/BOTTOM_PORT/Clockwise; ComponentID = AmmoStorageLeft; }
+				{ PartCriteria = &~/BOTTOM_PORT/Counterclockwise; ComponentID = AmmoStorageRight; }
+			]
+		}
+		AmmoLoaderBottom : AmmoLoaderRight
+		{
+			OperationalToggle = SupplyBottom
+			ToStorage = BottomDefenceAmmoStorage
+		}
+		BottomMagConnectionProvider : RightMagConnectionProvider
+		{
+			BuffArea = &~/BOTTOM_PORT/Area
+			Criterias = [&~/BOTTOM_PORT/Clockwise, &~/BOTTOM_PORT/Counterclockwise]
+		}
+		BottomPipe : RightPipe
+		{
+			OperationalToggle = BottomDefenceConnected
+			Rotation = 90d
+		}
+
+
+		LeftAltDefenceConnected : LeftDefenceConnected
+		{
+			PartLocation = &~/LEFT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/LEFT_ALT_PORT/Upright; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/LEFT_ALT_PORT/Reversed; ComponentID = ScorchedToggle; }
+			]
+		}
+		LeftAltGunReloading : LeftGunReloading
+		{
+			PartLocation = &~/LEFT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/LEFT_ALT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/LEFT_ALT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyLeftAlt : SupplyLeft
+		{
+			Toggles = [StorageOnline, LeftAltDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		LeftAltDefenceAmmoStorage : LeftDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyLeftAlt
+			PartLocation = &~/LEFT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/LEFT_ALT_PORT/Upright; ComponentID = AmmoStorageRight; }
+				{ PartCriteria = &~/LEFT_ALT_PORT/Reversed; ComponentID = AmmoStorageLeft; }
+			]
+		}
+		AmmoLoaderLeftAlt : AmmoLoaderLeft
+		{
+			OperationalToggle = SupplyLeftAlt
+			ToStorage = LeftAltDefenceAmmoStorage
+		}
+		LeftAltMagConnectionProvider : LeftMagConnectionProvider
+		{
+			BuffArea = &~/LEFT_ALT_PORT/Area
+			Criterias = [&~/LEFT_ALT_PORT/Upright, &~/LEFT_ALT_PORT/Reversed]
+		}
+		LeftAltPipe : LeftPipe
+		{
+			OperationalToggle = LeftAltDefenceConnected
+			Location = [2, 1]
+		}
+
+		RightAltDefenceConnected : RightDefenceConnected
+		{
+			PartLocation = &~/RIGHT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/RIGHT_ALT_PORT/Upright; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/RIGHT_ALT_PORT/Reversed; ComponentID = ScorchedToggle; }
+			]
+		}
+		RightAltGunReloading : RightGunReloading
+		{
+			PartLocation = &~/RIGHT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Upright { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/RIGHT_ALT_PORT/Reversed { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyRightAlt : SupplyRight
+		{
+			Toggles = [StorageOnline, RightAltDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		RightAltDefenceAmmoStorage : RightDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyRightAlt
+			PartLocation = &~/RIGHT_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/RIGHT_ALT_PORT/Upright; ComponentID = AmmoStorageLeft; }
+				{ PartCriteria = &~/RIGHT_ALT_PORT/Reversed; ComponentID = AmmoStorageRight; }
+			]
+		}
+		AmmoLoaderRightAlt : AmmoLoaderRight
+		{
+			OperationalToggle = SupplyRightAlt
+			ToStorage = RightAltDefenceAmmoStorage
+		}
+		RightAltMagConnectionProvider : RightMagConnectionProvider
+		{
+			BuffArea = &~/RIGHT_ALT_PORT/Area
+			Criterias = [&~/RIGHT_ALT_PORT/Upright, &~/RIGHT_ALT_PORT/Reversed]
+		}
+		RightAltPipe : RightPipe
+		{
+			OperationalToggle = RightAltDefenceConnected
+			Location = [2, 1]
+		}
+
+		TopAltDefenceConnected : TopDefenceConnected
+		{
+			PartLocation = &~/TOP_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/TOP_ALT_PORT/Clockwise; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/TOP_ALT_PORT/Counterclockwise; ComponentID = ScorchedToggle; }
+			]
+		}
+		TopAltGunReloading : TopGunReloading
+		{
+			PartLocation = &~/TOP_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/TOP_ALT_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/TOP_ALT_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyTopAlt : SupplyTop
+		{
+			Toggles = [StorageOnline, TopAltDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		TopAltDefenceAmmoStorage : TopDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyTopAlt
+			PartLocation = &~/TOP_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/TOP_ALT_PORT/Clockwise; ComponentID = AmmoStorageRight; }
+				{ PartCriteria = &~/TOP_ALT_PORT/Counterclockwise; ComponentID = AmmoStorageLeft; }
+			]
+		}
+		AmmoLoaderTopAlt : AmmoLoaderTop
+		{
+			OperationalToggle = SupplyTopAlt
+			ToStorage = TopAltDefenceAmmoStorage
+		}
+		TopAltMagConnectionProvider : TopMagConnectionProvider
+		{
+			BuffArea = &~/TOP_ALT_PORT/Area
+			Criterias = [&~/TOP_ALT_PORT/Clockwise, &~/TOP_ALT_PORT/Counterclockwise]
+		}
+		TopAltPipe : TopPipe
+		{
+			OperationalToggle = TopAltDefenceConnected
+			Location = [3, 2]
+		}
+
+		BottomAltDefenceConnected : BottomDefenceConnected
+		{
+			PartLocation = &~/BOTTOM_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/BOTTOM_ALT_PORT/Clockwise; ComponentID = ScorchedToggle; }
+				{ PartCriteria = &~/BOTTOM_ALT_PORT/Counterclockwise; ComponentID = ScorchedToggle; }
+			]
+		}
+		BottomAltGunReloading : BottomGunReloading
+		{
+			PartLocation = &~/BOTTOM_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Clockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+				{ PartCriteria : ~/BOTTOM_ALT_PORT/Counterclockwise { IDs = [AkemiKazuki.chaindefence_deck]; } ComponentID = AmmoReloadLocked; }
+			]
+		}
+		SupplyBottomAlt : SupplyBottom
+		{
+			Toggles = [StorageOnline, BottomAltDefenceConnected, {Toggle=ConnectedGunReloading; Invert=true}]
+		}
+		BottomAltDefenceAmmoStorage : BottomDefenceAmmoStorage
+		{
+			ProxyToggle = SupplyBottomAlt
+			PartLocation = &~/BOTTOM_ALT_PORT/Probe
+			ProxyableComponents
+			[
+				{ PartCriteria = &~/BOTTOM_ALT_PORT/Clockwise; ComponentID = AmmoStorageLeft; }
+				{ PartCriteria = &~/BOTTOM_ALT_PORT/Counterclockwise; ComponentID = AmmoStorageRight; }
+			]
+		}
+		AmmoLoaderBottomAlt : AmmoLoaderBottom
+		{
+			OperationalToggle = SupplyBottomAlt
+			ToStorage = BottomAltDefenceAmmoStorage
+		}
+		BottomAltMagConnectionProvider : BottomMagConnectionProvider
+		{
+			BuffArea = &~/BOTTOM_ALT_PORT/Area
+			Criterias = [&~/BOTTOM_ALT_PORT/Clockwise, &~/BOTTOM_ALT_PORT/Counterclockwise]
+		}
+		BottomAltPipe : BottomPipe
+		{
+			OperationalToggle = BottomAltDefenceConnected
+			Location = [3, 2]
+		}
+
+		Graphics
+		{
+			Type = Graphics
+			Location = [2, 2]
+			OperationalToggle = IsOperational
+			Floor
+			{
+				Layer = "floors"
+				DamageLevels
+				[
+					{
+						File = "floor.png"
+						Size = [4, 4]
+					}
+					{
+						File = "floor_33.png"
+						Size = [4, 4]
+					}
+					{
+						File = "floor_66.png"
+						Size = [4, 4]
+					}
+				]
+			}
+			OperationalDoodad
+			{
+				Layer = "doodads_low"
+				DamageLevels
+				[
+					{
+						AnimationFiles
+						[
+							"doodads_on1.png"
+							"doodads_on2.png"
+							"doodads_on3.png"
+							"doodads_on4.png"
+							"doodads_on5.png"
+							"doodads_on6.png"
+							"doodads_on7.png"
+							"doodads_on8.png"
+						]
+						Size = [4, 4]
+						AnimationInterval = 0.10
+					}
+					{
+						AnimationFiles
+						[
+							"doodads_on1_33.png"
+							"doodads_on2_33.png"
+							"doodads_on3_33.png"
+							"doodads_on4_33.png"
+							"doodads_on5_33.png"
+							"doodads_on6_33.png"
+							"doodads_on7_33.png"
+							"doodads_on8_33.png"
+						]
+						Size = [4, 4]
+						AnimationInterval = 0.10
+					}
+					{
+						AnimationFiles
+						[
+							"doodads_on1_66.png"
+							"doodads_on2_66.png"
+							"doodads_on3_66.png"
+							"doodads_on4_66.png"
+							"doodads_on5_66.png"
+							"doodads_on6_66.png"
+							"doodads_on7_66.png"
+							"doodads_on8_66.png"
+						]
+						Size = [4, 4]
+						AnimationInterval = 0.10
+					}
+				]
+			}
+			Walls
+			{
+				Layer = "walls"
+				DamageLevels
+				[
+					{
+						File = "walls.png"
+						Size = [4, 4]
+					}
+					{
+						File = "walls_33.png"
+						Size = [4, 4]
+					}
+					{
+						File = "walls_66.png"
+						Size = [4, 4]
+					}
+				]
+			}
+			OperationalLighting
+			{
+				Layer = "lights_add"
+				DamageLevels
+				[
+					{
+						File = "lights.png"
+						Size = [4, 4]
+					}
+				]
+			}
+			Roof
+			{
+				Layer = "roofs"
+				DamageLevels
+				[
+					{
+						File = "roof.png"
+						NormalsFile = "roof_normals.png"
+						Size = [4, 4]
+					}
+					{
+						File = "roof_33.png"
+						NormalsFile = "roof_normals_33.png"
+						Size = [4, 4]
+					}
+					{
+						File = "roof_66.png"
+						NormalsFile = "roof_normals_66.png"
+						Size = [4, 4]
+					}
+				]
+			}
+			OperationalRoofDoodad
+			{
+				Layer = "roof_doodads"
+				DamageLevels
+				[
+					{
+						File = "roof_glows.png"
+						Size = [4, 4]
+					}
+					{
+						File = "roof_glows_33.png"
+						Size = [4, 4]
+					}
+					{
+						File = "roof_glows_66.png"
+						Size = [4, 4]
+					}
+				]
+			}
+
+		}
+
+		AmmoSprites
+		{
+			Type = ResourceSprites
+			Location = [2, 2]
+			ResourceStorage = AmmoReceiverStorage
+			Layer = "doodads_low"
+			ResourceLevels
+			[
+				{
+					File = "batteries1.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries2.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries3.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries4.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries5.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries6.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries7.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries8.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries9.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries10.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries11.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries12.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries13.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries14.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries15.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries16.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries17.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries18.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries19.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries20.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries21.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries22.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries23.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries24.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries25.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries26.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries27.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries28.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries29.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries30.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries31.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries32.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries33.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries34.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries35.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries36.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries37.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries38.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries39.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries40.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries41.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries42.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries43.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries44.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries45.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries46.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries47.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries48.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries49.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries50.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries51.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries52.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries53.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries54.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries55.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries56.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries57.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries58.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries59.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries60.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries61.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries62.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries63.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries64.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries65.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries66.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries67.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries68.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries69.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries70.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries71.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+				{
+					File = "batteries72.png"
+					Size = [4, 4]
+					VertexColor = &~/AMMO_TINT
+				}
+			]
+		}
+
+		OverclockAmmoDelivered
+		{
+			Type = MultiTrigger
+			OperationalToggle = IsOverclocked
+			Triggers = [AmmoLoaderLeft, AmmoLoaderRight, AmmoLoaderTop, AmmoLoaderBottom, AmmoLoaderLeftAlt, AmmoLoaderRightAlt, AmmoLoaderTopAlt, AmmoLoaderBottomAlt]
+		}
+		OverclockAmmoHeatProducer
+		{
+			Type = ResourceChange
+			ResourceStorage = &~/Part/^/0/HEAT_TARGET_STORAGE
+			Trigger = OverclockAmmoDelivered
+			Amount = (&~/OVERCLOCK_HEAT_PER_AMMO) * (&~/HEAT_TO_RESOURCE)
+		}
+		OverclockAmmoReceived
+		{
+			Type = TriggerProxy
+			ProxyToggle = IsOverclocked
+			ComponentID = AmmoReceiverStorage
+			TriggerID = "CrewResourcesReceived"
+		}
+		OverclockAmmoReceivedHeatProducer
+		{
+			Type = ResourceChange
+			ResourceStorage = &~/Part/^/0/HEAT_TARGET_STORAGE
+			Trigger = OverclockAmmoReceived
+			Amount
+			{
+				BaseValue = (&~/OVERCLOCK_HEAT_PER_AMMO) * (&~/HEAT_TO_RESOURCE)
+				Modifiers
+				[
+					{ Type = ScaledEffectScale; ModificationMode = Multiply; Scale = 1; }
+				]
+			}
+		}
+
+		PeakHeatGenerationValue
+		{
+			Type = StaticValue
+			Value = (4 * (&~/OVERCLOCK_HEAT_PER_AMMO)) / (&../AmmoLoaderLeft/Interval)
+		}
+		HeatGenerationStatProvider
+		{
+			Type = StatProvider
+			Stat = HeatGeneration
+			OperationalToggle = OverclockModeToggle
+			ValueFrom = PeakHeatGenerationValue
+		}
+
+		Port_Thermal_TopLeft : ~/Part/^/0/BASE_THERMAL_PORT
+		{
+			Location = [0, 0]
+			Direction = Left
+		}
+		Port_Thermal_TopLeftUp : Port_Thermal_TopLeft { Direction = Up; }
+		Port_Thermal_TopRightUp : Port_Thermal_TopLeftUp { Location = [3, 0]; }
+		Port_Thermal_TopRight : Port_Thermal_TopRightUp { Direction = Right; }
+		Port_Thermal_BottomRight : Port_Thermal_TopRight { Location = [3, 3]; }
+		Port_Thermal_BottomRightDown : Port_Thermal_BottomRight { Direction = Down; }
+		Port_Thermal_BottomLeftDown : Port_Thermal_BottomRightDown { Location = [0, 3]; }
+		Port_Thermal_BottomLeft : Port_Thermal_BottomLeftDown { Direction = Left; }
+
+		OverheatEffects : ^/0/OverheatEffects
+		{
+			Location = [2, 2]
+		}
+		AmmoExplosionScale
+		{
+			Type = MultiResourceStorage
+			ResourceType = bullet
+			ResourceStorages = [AmmoReceiverStorage]
+			AllowManualReceiveToggle = Never
+			ProvidedValueRange = [0, 1]
+		}
+		AmmoExplosion
+		{
+			Type = DeathEffects
+			IncludeWhenUnderConstruction = false
+			OperationalToggle = AmmoReceiverStorage
+			Location = [2, 2]
+			WhenSalvaged = false
+			HitEffects
+			[
+				: <./Data/resources/bullet/bullet.rules>/DeathHitEffects/0
+				{
+					Radius = 4.5
+					TotalDamage : ^/0/TotalDamage
+					{
+						BaseValue = &<./Data/ships/terran/reactor_small/reactor_small.rules>/Part/Components/DestroyedEffects/HitEffects/0/TotalDamage
+					}
+					Filter : ^/0/Filter
+					{
+						Self = true
+					}
+				}
+				: <./Data/resources/bullet/bullet.rules>/DeathHitEffects/1
+				{
+					Radius = 4.5
+					TotalDamage : ^/0/TotalDamage
+					{
+						BaseValue = &<./Data/ships/terran/reactor_small/reactor_small.rules>/Part/Components/DestroyedEffects/HitEffects/1/TotalDamage
+					}
+					Filter : ^/0/Filter
+					{
+						Self = true
+					}
+				}
+			]
+			FactorHitEffectsWith = AmmoExplosionScale
+			MediaEffects = &/COMMON_EFFECTS/BigPartDestroyed
+		}
+		DestroyedEffects
+		{
+			Type = DeathEffects
+			IncludeWhenUnderConstruction = false
+			OperationalToggle = AmmoEmpty
+			MediaEffects = &/COMMON_EFFECTS/MedPartDestroyed
+			Location = [2, 2]
+		}
+		DestroyedEffects_UnderConstruction
+		{
+			Type = DeathEffects
+			IncludeWhenUnderConstruction = true
+			IncludeWhenNotUnderConstruction = false
+			MediaEffects = &/COMMON_EFFECTS/MedPartDestroyed
+			Location = [2, 2]
+		}
+		Indicators
+		{
+			Type = IndicatorSprites
+			Location = [2, 2]
+			Layer = "indicators"
+			Indicators
+			[
+				{
+					Toggle = ScorchedToggle
+					AtlasSprite = &/INDICATORS/Scorched
+					HidesIndicators = [1, 2, 3]
+				}
+				{
+					Toggle = PowerToggle
+					AtlasSprite { File = &/INDICATORS/PowerOff; Size = [1, 1]; }
+					HidesIndicators = [2, 3]
+				}
+				{
+					Toggle = AmmoReceiverStorage
+					AtlasSprite { File = &/INDICATORS/NoAmmo; Size = [1, 1]; }
+				}
+				{
+					Toggle = &~/Part/^/0/OVERCLOCK_OPERATIONAL
+					AtlasSprite : /INDICATORS/OverclockReset { Size = [1, 1]; }
+					HidesIndicators = [2]
+				}
+			]
+		}
+		Blueprints
+		{
+			Type = BlueprintSprite
+			File = "blueprints.png"
+			Size = [4, 4]
+		}
+	}
+
+	Stats
+	{
+		AmmoCapacity = &~/AMMO_CAPACITY
+	}
+	SecondaryToolTip
+	{
+		TitleKey = "StatCategories/Overclocked"
+		DescriptionKey = "Parts/DefenceAmmoStorageOverclockDesc"
+		Stats
+		{
+			AmmoCapacity = &~/OVERCLOCK_AMMO_CAPACITY
+		}
+	}
+}
